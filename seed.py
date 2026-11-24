@@ -1,12 +1,13 @@
 import os
+
 from data.database import DB_PATH, init_db
 from models import (
+    Equipamento,
     Game,
     PartyMember,
     Persona,
-    Skill,
     PersonaSkill,
-    Equipamento,
+    Skill,
 )
 
 
@@ -154,9 +155,9 @@ DADOS_P3R = [
             {
                 "nome_en": "Quintessence Bow",
                 "nome_pt": "Arco da Quintessência",
-                "atributos": "ATK 410 / ACC 98 / Magic +5",
-                "como_obter_en": "Antique Shop (Fusion: Chi You)",
-                "como_obter_pt": "Antiquário (Fusão: Chi You)",
+                "atributos": "ATK 400 / ACC 98 / Auto Concentrate",
+                "como_obter_en": "Mayoido Antiques: Nihil Black Model + Ruby x3 + Gold Quartz x5 + Bull Warrior Horns (Chi You) x1",
+                "como_obter_pt": "Antiquário Mayoido",
             }
         ],
     },
