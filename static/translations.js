@@ -1,11 +1,17 @@
 const text = {
     'en-us': {
         'welcome': "Welcome to Persona Build Helper Tool!",
-        'instructions': "Choose one of the games in the menu above or click the cover of the game below to check the skills, equipment and Personas (including how to obtain them) of their respective party members."
+        'instructions': "Choose one of the games in the menu above or click the cover of the game below to check the skills, equipment and Personas (including how to obtain them) of their respective party members.",
+        characteristic_label: "Characteristic",
+        trait_label: "Trait",
+        joker_wildcard_desc: "Wild Card User: Flexible Persona slots and Traits (both depend on the equipped Persona). Check recommended equipment below."
     },
     'pt-br': {
         'welcome': "Bem-vindo ao Persona Build Helper Tool!",
-        'instructions': "Escolha um dos jogos no menu acima ou clique na capa do jogo abaixo para checar as habilidades, equipamentos e Personas (incluindo como obtê-los) de seus respectivos membros de equipe."
+        'instructions': "Escolha um dos jogos no menu acima ou clique na capa do jogo abaixo para checar as habilidades, equipamentos e Personas (incluindo como obtê-los) de seus respectivos membros de equipe.",
+        characteristic_label: "Característica",
+        trait_label: "Traço",
+        joker_wildcard_desc: "Usuário de Wild Card: Slots de Persona e Traits flexíveis (ambos dependem da Persona equipada). Confira os equipamentos recomendados abaixo."
     }
 };
 
