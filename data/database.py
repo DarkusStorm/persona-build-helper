@@ -10,7 +10,9 @@ DB_PATH = os.getenv("DATABASE", "data/persona.db")
 
 
 def init_db(db_name: str = DB_PATH) -> None:
-    os.makedirs(os.path.dirname(db_name), exist_ok=True)
+    diretorio = os.path.dirname(db_name)
+    if diretorio:
+        os.makedirs(diretorio, exist_ok=True)
 
     with sqlite3.connect(db_name) as conn:
         conn.execute("PRAGMA foreign_keys = ON;")
@@ -22,13 +24,27 @@ def init_db(db_name: str = DB_PATH) -> None:
             titulo TEXT NOT NULL
         );
 
+        CREATE TABLE IF NOT EXISTS trait (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            game_id TEXT NOT NULL,
+            nome_en TEXT NOT NULL,
+            nome_pt TEXT NOT NULL,
+            descricao_en TEXT,
+            descricao_pt TEXT,
+            como_obter_en TEXT,
+            como_obter_pt TEXT,
+            FOREIGN KEY (game_id) REFERENCES game(id)
+        );
+
         CREATE TABLE IF NOT EXISTS party_member (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             game_id TEXT NOT NULL,
             nome TEXT NOT NULL,
-            tipo_equipamento TEXT NOT NULL,
+            tipo_arma TEXT NOT NULL,
             wild_card INTEGER NOT NULL DEFAULT 0,
-            FOREIGN KEY (game_id) REFERENCES game(id)
+            trait_id INTEGER,
+            FOREIGN KEY (game_id) REFERENCES game(id),
+            FOREIGN KEY (trait_id) REFERENCES trait(id) ON DELETE SET NULL
         );
 
         CREATE TABLE IF NOT EXISTS persona (
@@ -36,8 +52,10 @@ def init_db(db_name: str = DB_PATH) -> None:
             party_member_id INTEGER NOT NULL,
             nome TEXT NOT NULL,
             arcana TEXT,
-            estagio INTEGER DEFAULT 1, -- 1=Inicial, 2=Segunda Transmutação, 3=Terceira
-            FOREIGN KEY (party_member_id) REFERENCES party_member(id)
+            estagio INTEGER DEFAULT 1,
+            trait_id INTEGER,
+            FOREIGN KEY (party_member_id) REFERENCES party_member(id),
+            FOREIGN KEY (trait_id) REFERENCES trait(id) ON DELETE SET NULL
         );
 
         CREATE TABLE IF NOT EXISTS skill (
@@ -53,7 +71,6 @@ def init_db(db_name: str = DB_PATH) -> None:
         CREATE TABLE IF NOT EXISTS persona_skill (
             persona_id INTEGER NOT NULL,
             skill_id INTEGER NOT NULL,
-            nivel_aprendizado INTEGER DEFAULT 1,
             como_obter_en TEXT,
             como_obter_pt TEXT,
             PRIMARY KEY (persona_id, skill_id),
@@ -63,13 +80,24 @@ def init_db(db_name: str = DB_PATH) -> None:
 
         CREATE TABLE IF NOT EXISTS equipamento (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            party_member_id INTEGER NOT NULL,
+            game_id TEXT NOT NULL,
+            categoria TEXT NOT NULL, -- 'weapon', 'ranged', 'armor', 'shoes', 'accessory'
             nome_en TEXT NOT NULL,
             nome_pt TEXT NOT NULL,
             atributos TEXT,
             como_obter_en TEXT,
             como_obter_pt TEXT,
-            FOREIGN KEY (party_member_id) REFERENCES party_member(id)
+            FOREIGN KEY (game_id) REFERENCES game(id)
+        );
+
+        CREATE TABLE IF NOT EXISTS party_member_equipamento (
+            party_member_id INTEGER NOT NULL,
+            equipamento_id INTEGER NOT NULL,
+            nota_en TEXT,
+            nota_pt TEXT,
+            PRIMARY KEY (party_member_id, equipamento_id),
+            FOREIGN KEY (party_member_id) REFERENCES party_member(id) ON DELETE CASCADE,
+            FOREIGN KEY (equipamento_id) REFERENCES equipamento(id) ON DELETE CASCADE
         );
         """)
         conn.commit()

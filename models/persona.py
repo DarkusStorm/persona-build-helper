@@ -10,13 +10,14 @@ class Persona:
         nome: str,
         arcana: str,
         estagio: int = 1,
+        trait_id: int | None = None
     ) -> int | None:
         query = """
-            INSERT INTO persona (party_member_id, nome, arcana, estagio)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO persona (party_member_id, nome, arcana, estagio, trait_id)
+            VALUES (?, ?, ?, ?, ?)
         """
         with Database() as db:
-            cursor = db.executar(query, (party_member_id, nome, arcana, estagio))
+            cursor = db.executar(query, (party_member_id, nome, arcana, estagio, trait_id))
             return cursor.lastrowid
 
     @staticmethod

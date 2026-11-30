@@ -2,17 +2,18 @@ import sqlite3
 from typing import Any
 
 from data.database import Database
+from models.equipamento import Equipamento
 
 
 class PartyMember:
     @staticmethod
-    def criar(game_id: str, nome: str, tipo_equipamento: str, wild_card: bool) -> int | None:
+    def criar(game_id: str, nome: str, tipo_equipamento: str, wild_card: bool, trait_id: int | None = None) -> int | None:
         query = """
-            INSERT INTO party_member (game_id, nome, tipo_equipamento, wild_card)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO party_member (game_id, nome, tipo_equipamento, wild_card, trait_id)
+            VALUES (?, ?, ?, ?, ?)
         """
         with Database() as db:
-            cursor = db.executar(query, (game_id, nome, tipo_equipamento, int(wild_card)))
+            cursor = db.executar(query, (game_id, nome, tipo_equipamento, int(wild_card), trait_id))
             return cursor.lastrowid
 
     @staticmethod
@@ -30,29 +31,54 @@ class PartyMember:
     @staticmethod
     def buscar_build_completa(member_id: int) -> dict[str, Any] | None:
         with Database() as db:
-            membro = db.buscar_um("SELECT * FROM party_member WHERE id = ?", (member_id,))
+            membro = db.buscar_um(
+                """
+                SELECT
+                    pm.*,
+                    t.nome_en AS trait_nome_en,
+                    t.nome_pt AS trait_nome_pt,
+                    t.descricao_en AS trait_desc_en,
+                    t.descricao_pt AS trait_desc_pt,
+                    t.como_obter_en AS trait_obter_en,
+                    t.como_obter_pt AS trait_obter_pt
+                FROM party_member pm
+                LEFT JOIN trait t ON pm.trait_id = t.id
+                WHERE pm.id = ?
+                """,
+                (member_id,),
+            )
             if not membro:
                 return None
 
-            equipamentos = db.buscar_tudo(
-                "SELECT * FROM equipamento WHERE party_member_id = ? ORDER BY id ASC",
-                (member_id,),
-            )
+            equipamentos = Equipamento.buscar_por_membro(member_id)
 
             personas_rows = db.buscar_tudo(
-                "SELECT * FROM persona WHERE party_member_id = ? ORDER BY estagio ASC",
+                """
+                SELECT
+                    p.*,
+                    t.nome_en AS trait_nome_en,
+                    t.nome_pt AS trait_nome_pt,
+                    t.descricao_en AS trait_desc_en,
+                    t.descricao_pt AS trait_desc_pt,
+                    t.como_obter_en AS trait_obter_en,
+                    t.como_obter_pt AS trait_obter_pt
+                FROM persona p
+                LEFT JOIN trait t ON p.trait_id = t.id
+                WHERE p.party_member_id = ?
+                ORDER BY p.estagio ASC
+                """,
                 (member_id,),
             )
-
+            
             personas_com_skills = []
             for p in personas_rows:
                 skills = db.buscar_tudo(
                     """
-                    SELECT s.*, ps.nivel_aprendizado, ps.como_obter_en, ps.como_obter_pt
+                    SELECT s.*, ps.como_obter_en, ps.como_obter_pt
                     FROM skill s
                     JOIN persona_skill ps ON s.id = ps.skill_id
                     WHERE ps.persona_id = ?
-                    ORDER BY ps.nivel_aprendizado ASC
+                    ORDER BY ps.rowid ASC
                     """,
                     (p["id"],),
                 )

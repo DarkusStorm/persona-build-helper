@@ -6,34 +6,70 @@ from data.database import Database
 class Equipamento:
     @staticmethod
     def criar(
-        party_member_id: int,
+        game_id: str,
+        categoria: str,
         nome_en: str,
         nome_pt: str,
-        atributos: str | None = None,
+        atributos_en: str | None = None,
+        atributos_pt: str | None = None,
         como_obter_en: str | None = None,
         como_obter_pt: str | None = None,
     ) -> int | None:
         query = """
             INSERT INTO equipamento (
-                party_member_id, nome_en, nome_pt, atributos, como_obter_en, como_obter_pt
+                game_id, categoria, nome_en, nome_pt, atributos_en, atributos_pt, como_obter_en, como_obter_pt
             )
-            VALUES (?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """
         with Database() as db:
             cursor = db.executar(
                 query,
-                (party_member_id, nome_en, nome_pt, atributos, como_obter_en, como_obter_pt),
+                (game_id, categoria, nome_en, nome_pt, atributos_en, atributos_pt, como_obter_en, como_obter_pt),
             )
             return cursor.lastrowid
 
     @staticmethod
-    def buscar_por_membro(party_member_id: int) -> list[sqlite3.Row]:
-        query = "SELECT * FROM equipamento WHERE party_member_id = ? ORDER BY id ASC"
+    def buscar_por_nome(game_id: str, nome_en: str) -> sqlite3.Row | None:
+        query = "SELECT * FROM equipamento WHERE game_id = ? AND nome_en = ?"
         with Database() as db:
-            return db.buscar_tudo(query, (party_member_id,))
+            return db.buscar_um(query, (game_id, nome_en))
 
     @staticmethod
-    def buscar_por_id(equipamento_id: int) -> sqlite3.Row | None:
-        query = "SELECT * FROM equipamento WHERE id = ?"
+    def vincular_membro(
+        party_member_id: int,
+        equipamento_id: int,
+        nota_en: str | None = None,
+        nota_pt: str | None = None,
+    ) -> None:
+        query = """
+            INSERT INTO party_member_equipamento (
+                party_member_id, equipamento_id, nota_en, nota_pt
+            )
+            VALUES (?, ?, ?, ?)
+        """
         with Database() as db:
-            return db.buscar_um(query, (equipamento_id,))
+            db.executar(query, (party_member_id, equipamento_id, nota_en, nota_pt))
+
+    @staticmethod
+    def buscar_por_membro(party_member_id: int) -> list[sqlite3.Row]:
+        query = """
+            SELECT
+                e.*,
+                pme.nota_en,
+                pme.nota_pt
+            FROM equipamento e
+            JOIN party_member_equipamento pme ON e.id = pme.equipamento_id
+            WHERE pme.party_member_id = ?
+            ORDER BY
+                CASE e.categoria
+                    WHEN 'weapon' THEN 1
+                    WHEN 'ranged' THEN 2
+                    WHEN 'armor' THEN 3
+                    WHEN 'shoes' THEN 4
+                    WHEN 'accessory' THEN 5
+                    ELSE 6
+                END,
+                pme.rowid ASC
+        """
+        with Database() as db:
+            return db.buscar_tudo(query, (party_member_id,))
