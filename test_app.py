@@ -23,3 +23,11 @@ def test_banco_em_memoria():
         db.executar("INSERT INTO game VALUES (?, ?)", ("p3r", "Persona 3 Reload"))
         jogo = db.buscar_um("SELECT * FROM game WHERE id = ?", ("p3r",))
         assert jogo["titulo"] == "Persona 3 Reload"
+
+def test_banco_temporario(tmp_path):
+    caminho_db = str(tmp_path / "teste.db")
+    init_db(caminho_db)
+    with Database(caminho_db) as db:
+        db.executar("INSERT INTO game VALUES (?, ?)", ("p3r", "Persona 3 Reload"))
+        jogo = db.buscar_um("SELECT * FROM game WHERE id = ?", ("p3r",))
+        assert jogo["titulo"] == "Persona 3 Reload"

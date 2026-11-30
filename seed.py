@@ -36,6 +36,24 @@ def obter_ou_criar_skill(dados_skill: dict) -> int:
     return skill_id
 
 
+def obter_ou_criar_equipamento(game_id: str, dados_equip: dict) -> int:
+    existente = Equipamento.buscar_por_nome(game_id, dados_equip["nome_en"])
+    if existente:
+        return existente["id"]
+
+    equip_id = Equipamento.criar(
+        game_id=game_id,
+        categoria=dados_equip["categoria"],
+        nome_en=dados_equip["nome_en"],
+        nome_pt=dados_equip["nome_pt"],
+        atributos=dados_equip.get("atributos"),
+        como_obter_en=dados_equip.get("como_obter_en"),
+        como_obter_pt=dados_equip.get("como_obter_pt"),
+    )
+    assert equip_id is not None
+    return equip_id
+
+
 def popular_jogo(game_id: str, titulo: str, elenco: list[dict]) -> None:
     """Insere um jogo e toda a cadeia de membros, personas, skills e equipamentos."""
     Game.criar(game_id, titulo)
@@ -85,67 +103,200 @@ def popular_jogo(game_id: str, titulo: str, elenco: list[dict]) -> None:
 DADOS_P3R = [
     {
         "nome": "Makoto Yuki",
-        "tipo_equipamento": "Sword",
+        "tipo_arma": "Sword",
+        "wild_card": True,
+        "trait": {
+            "nome_en": "Weakness Amp",
+            "nome_pt": "Ampliar Fraqueza",
+            "descricao_en": "Greatly increases damage when striking a foe's weakness.",
+            "descricao_pt": "Aumenta muito o dano causado ao atingir a fraqueza de um inimigo.",
+            "como_obter_en": "Complete 60% of the Velvet Room's Persona Compendium.",
+            "como_obter_pt": "Complete 60% do Compêndio de Personas da Sala de Veludo.",
+        },
         "personas": [],
         "equipamentos": [
             {
-                "nome_en": "Lucifer's Blade",
-                "nome_pt": "Lâmina de Lúcifer",
-                "atributos_en": "ATK 425 / HIT 95 / Magic Ability + All Stats +7 (Magic Builds)",
-                "atributos_pt": "ATK 425 / HIT 95 / Habilidade Mágica + Todos os atributos +7 (Builds Físicas)",
-                "como_obter_en": "Mayoido Antiques",
-                "como_obter_pt": "Antiquário Mayoido",
+                "nota_en": "Magic Builds",
+                "nota_pt": "Builds Mágicas",
+                "item": {
+                    "categoria": "weapon",
+                    "nome_en": "Lucifer's Blade",
+                    "nome_pt": "Lâmina de Lúcifer",
+                    "atributos_en": "ATK 425 / HIT 95 / +Magic Ability + All Stats +7",
+                    "atributos_pt": "ATK 425 / HIT 95 / +Habilidade Mágica + Todos os atributos +7",
+                    "como_obter_en": "Mayoido Antiques (Lucifer)",
+                    "como_obter_pt": "Antiquário Mayoido (Lúcifer)",
+                },
             },
             {
-                "nome_en": "Deus Xiphos",
-                "nome_pt": "Deus Xiphos",
-                "atributos_en": "ATK 360 / HIT 99 / Ignore Resistances + Strength +7 (Physical Builds)",
-                "atributos_pt": "ATK 360 / HIT 99 / Ignora Resistências + Força +7 (Builds Físicas)",
-                "como_obter_en": "Mayoido Antiques",
-                "como_obter_pt": "Antiquário Mayoido",
-            }
+                "nota_en": "Physical Builds",
+                "nota_pt": "Builds Físicas",
+                "item": {
+                    "categoria": "weapon",
+                    "nome_en": "Deus Xiphos",
+                    "nome_pt": "Deus Xiphos",
+                    "atributos_en": "ATK 360 / HIT 99 / +Ignore Resistances + Strength +7 (Physical Builds)",
+                    "atributos_pt": "ATK 360 / HIT 99 / +Ignora Resistências + Força +7 (Builds Físicas)",
+                    "como_obter_en": "Mayoido Antiques (Michael)",
+                    "como_obter_pt": "Antiquário Mayoido (Miguel)",
+                },
+            },
+            {
+                "nota_en": None,
+                "nota_pt": None,
+                "item": {
+                    "categoria": "armor",
+                    "nome_en": "Armor of Light",
+                    "nome_pt": "Armadura de Luz",
+                    "atributos_en": "DEF 400 / High magic damage reduction",
+                    "atributos_pt": "DEF 400 / Alta redução de dano mágico",
+                    "como_obter_en": "Mayoido Antiques (Messiah)",
+                    "como_obter_pt": "Antiquário Mayoido (Messias)",
+                },
+            },
+            {
+                "nota_en": None,
+                "nota_pt": None,
+                "item": {
+                    "categoria": "shoes",
+                    "nome_en": "Shoes of Light",
+                    "nome_pt": "Sapatos de Luz",
+                    "atributos_en": "EV 135 / Ali Dance",
+                    "atributos_pt": "EV 135 / Dança de Ali",
+                    "como_obter_en": "Mayoido Antiques (Messiah)",
+                    "como_obter_pt": "Antiquário Mayoido (Messias)",
+                },
+            },
         ],
     },
     {
         "nome": "Yukari Takeba",
-        "tipo_equipamento": "Bow",
+        "tipo_arma": "Bow",
+        "wild_card": False,
+        "trait": {
+            "nome_en": "Healing Apex",
+            "nome_pt": "Ápice Curativo",
+            "descricao_en": "Reduces the SP cost of recovery skills to 25% of their normal SP cost.",
+            "descricao_pt": "Reduz o custo de PE de habilidades de cura para 25% de seu custo de PE normal.",
+            "como_obter_en": "Do 6 dorm activities with Yukari during nighttime (3 cooking and 3 watching DVD)",
+            "como_obter_pt": "Realize 6 atividades de dormitório com Yukari durante a noite (3 cozinhando e 3 assistindo DVD).",
+        },
         "personas": [
             {
-                "nome": "Io",
-                "arcana": "Lovers",
+                "nome_en": "Isis (Io)",
+                "nome_pt": "Isis (Io)",
+                "arcana_en": "Lovers",
+                "arcana_pt": "Enamorados",
                 "estagio": 1,
                 "skills": [
                     {
-                        "nivel": 38,
                         "como_obter_en": "Learned at Level 38",
                         "como_obter_pt": "Aprendida no Nível 38",
                         "skill": {
                             "nome_en": "Garudyne",
                             "nome_pt": "Garudyne",
                             "descricao_en": "Deals heavy Wind damage to 1 foe.",
-                            "descricao_pt": "Causa dano pesado de Vento a 1 inimigo.",
-                            "custo": "12 SP",
-                            "elemento": "Wind",
+                            "descricao_pt": "Causa dano de Vento pesado a 1 inimigo.",
+                            "custo_en": "12 SP",
+                            "custo_pt": "12 PE",
+                            "elemento_en": "Wind",
+                            "elemento_pt": "Vento",
                         },
                     },
-                ],
-            },
-            {
-                "nome": "Isis",
-                "arcana": "Lovers",
-                "estagio": 2,
-                "skills": [
                     {
-                        "nivel": 68,
-                        "como_obter_en": "Learned at Level 68 (Second Awakening)",
-                        "como_obter_pt": "Aprendida no Nível 68 (Segundo Despertar)",
+                        "como_obter_en": "Learned at Level 66",
+                        "como_obter_pt": "Aprendida no Nível 66",
+                        "skill": {
+                            "nome_en": "Magarudyne",
+                            "nome_pt": "Magarudyne",
+                            "descricao_en": "Deals heavy Wind damage to all foes.",
+                            "descricao_pt": "Causa dano de Vento pesado a todos os inimigos.",
+                            "custo_en": "24 SP",
+                            "custo_pt": "24 PE",
+                            "elemento_en": "Wind",
+                            "elemento_pt": "Vento",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 70",
+                        "como_obter_pt": "Aprendida no Nível 70",
                         "skill": {
                             "nome_en": "Mediarahan",
                             "nome_pt": "Mediarahan",
                             "descricao_en": "Fully restores party's HP.",
-                            "descricao_pt": "Restaura totalmente o HP do grupo.",
-                            "custo": "32 SP",
-                            "elemento": "Healing",
+                            "descricao_pt": "Restaura completamente os PV da equipe.",
+                            "custo_en": "40 SP",
+                            "custo_pt": "40 PE",
+                            "elemento_en": "Recovery",
+                            "elemento_pt": "Recuperação",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 56",
+                        "como_obter_pt": "Aprendida no Nível 56",
+                        "skill": {
+                            "nome_en": "Samarecarm",
+                            "nome_pt": "Samarecarm",
+                            "descricao_en": "Revives 1 fallen ally with full HP.",
+                            "descricao_pt": "Revive 1 aliado caído com PV cheios.",
+                            "custo_en": "35 SP",
+                            "custo_pt": "35 PE",
+                            "elemento_en": "Recovery",
+                            "elemento_pt": "Recuperação",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 62",
+                        "como_obter_pt": "Aprendida no Nível 62",
+                        "skill": {
+                            "nome_en": "Amrita Shower",
+                            "nome_pt": "Chuva de Amrita",
+                            "descricao_en": "Cures all ailments besides KO for all allies.",
+                            "descricao_pt": "Cura aflições, exceto nocaute, para todos os aliados.",
+                            "custo_en": "25 SP",
+                            "custo_pt": "25 PE",
+                            "elemento_en": "Recovery",
+                            "elemento_pt": "Recuperação",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 59",
+                        "como_obter_pt": "Aprendida no Nível 59",
+                        "skill": {
+                            "nome_en": "Masukunda",
+                            "nome_pt": "Masukunda",
+                            "descricao_en": "Decreases all foes' Accuracy/Evasion for 3 turns.",
+                            "descricao_pt": "Diminui a Precisão/Evasão de todos os inimigos por 3 turnos.",
+                            "custo_en": "24 SP",
+                            "custo_pt": "24 PE",
+                            "elemento_en": "Suporte",
+                            "elemento_pt": "Suporte",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 30",
+                        "como_obter_pt": "Aprendida no Nível 30",
+                        "skill": {
+                            "nome_en": "Wind Break",
+                            "nome_pt": "Ruptura de Vento",
+                            "descricao_en": "Negate Wind resistance of all foes for 3 turns.",
+                            "descricao_pt": "Nega resistência a Vento de todos os inimigos por 3 turnos.",
+                            "custo_en": "12 SP",
+                            "custo_pt": "12 PE",
+                            "elemento_en": "Suporte",
+                            "elemento_pt": "Suporte",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 74",
+                        "como_obter_pt": "Aprendida no Nível 74",
+                        "skill": {
+                            "nome_en": "Wind Amp",
+                            "nome_pt": "Ampliar Vento",
+                            "descricao_en": "Automatically strengthen Wind skills by 50%. Can stack.",
+                            "descricao_pt": "Automaticamente fortalece habilidades de Vento em 50%. Acumula.",
+                            "elemento_en": "Passive",
+                            "elemento_pt": "Passiva",
                         },
                     },
                 ],
@@ -153,11 +304,94 @@ DADOS_P3R = [
         ],
         "equipamentos": [
             {
-                "nome_en": "Quintessence Bow",
-                "nome_pt": "Arco da Quintessência",
-                "atributos": "ATK 400 / ACC 98 / Auto Concentrate",
-                "como_obter_en": "Mayoido Antiques: Nihil Black Model + Ruby x3 + Gold Quartz x5 + Bull Warrior Horns (Chi You) x1",
-                "como_obter_pt": "Antiquário Mayoido",
+                "nota_en": None,
+                "nota_pt": None,
+                "item": {
+                    "categoria": "weapon",
+                    "nome_en": "Quintessence Bow",
+                    "nome_pt": "Arco da Quintessência",
+                    "atributos_en": "ATK 400 / HIT 98 / +Auto Concentrate",
+                    "atributos_pt": "ATK 400 / HIT 98 / +Auto Concentração",
+                    "como_obter_en": "Mayoido Antiques (Chi You)",
+                    "como_obter_pt": "Antiquário Mayoido (Chi You)",
+                },
+            },
+            {
+                "nota_en": "Good against physical-oriented enemies.",
+                "nota_pt": "Boa contra inimigos orientados fisicamente.",
+                "item": {
+                    "categoria": "armor",
+                    "nome_en": "Eternal Plate",
+                    "nome_pt": "Placa Eterna",
+                    "atributos_en": "DEF 375 / +High physical damage reduction",
+                    "atributos_pt": "DEF 375 / +Alta redução de dano físico",
+                    "como_obter_en": "Mayoido Antiques (Susano-o)",
+                    "como_obter_pt": "Mayoido Antiques (Susano-o)",
+                },
+            },
+            {
+                "nota_en": "Generally good, higher DEF available.",
+                "nota_pt": "Bom no geral, maior DEF disponível.",
+                "item": {
+                    "categoria": "armor",
+                    "nome_en": "Armor of Light",
+                    "nome_pt": "Armadura de Luz",
+                    "atributos_en": "DEF 400 / High magic damage reduction",
+                    "atributos_pt": "DEF 400 / Alta redução de dano mágico",
+                    "como_obter_en": "Mayoido Antiques (Messiah)",
+                    "como_obter_pt": "Antiquário Mayoido (Messias)",
+                },
+            },
+            {
+                "nota_en": None,
+                "nota_pt": None,
+                "item": {
+                    "categoria": "shoes",
+                    "nome_en": "Shoes of Light",
+                    "nome_pt": "Sapatos de Luz",
+                    "atributos_en": "EV 135 / Ali Dance",
+                    "atributos_pt": "EV 135 / Dança de Ali",
+                    "como_obter_en": "Mayoido Antiques (Messiah)",
+                    "como_obter_pt": "Antiquário Mayoido (Messias)",
+                },
+            },
+        ],
+    },
+    {
+        "nome": "Junpei Iori",
+        "tipo_arma": "Greatsword",
+        "wild_card": False,
+        "trait": {
+            "nome_en": "Critical Amp",
+            "nome_pt": "Ampliar Crítico",
+            "descricao_en": "Greatly raises critical rate and greatly increasses critical hit strength.",
+            "descricao_pt": "Aumenta muito a chance de crítico e a força do acerto crítico.",
+            "como_obter_en": "Do 6 dorm activities with Junpei during nighttime (3 gardening and 3 reading).",
+            "como_obter_pt": "Faça 6 atividades de dormitório com Junpei durante a noite (3 de jardinagem e 3 lendo).",
+        },
+        "personas": [
+            {
+                "nome_en": "Trismegistus (Hermes)",
+                "nome_pt": "Trismegisto (Hermes)",
+                "arcana_en": "Magician",
+                "arcana_pt": "Mago",
+                "estagio": 1,
+                "skills": [
+                    {
+                        "como_obter_en": "Learned at Level 71",
+                        "como_obter_pt": "Aprendida no Nível 71",
+                        "skill": {
+                            "nome_en": "Brave Blade",
+                            "nome_pt": "Lâmina Valente",
+                            "descricao_en": "Deals severe Slash damage to 1 foe.",
+                            "descricao_pt": "Causa dano Cortante severo a 1 alvo.",
+                            "custo_en": "20% HP",
+                            "custo_pt": "20% PV",
+                            "elemento_en": "Slash",
+                            "elemento_pt": "Cortante"
+                        },
+                    }
+                ],
             }
         ],
     },
@@ -214,6 +448,14 @@ DADOS_P4G = [
 ]
 
 DADOS_P5R = [
+    {
+        "nome": "Ren Amamiya",
+        "tipo_arma": "Knife",
+        "wild_card": True,
+        "trait": None,
+        "personas": [],
+        "equipamentos": [...],
+    },
     {
         "nome": "Ryuji Sakamoto",
         "tipo_equipamento": "Bludgeon / Shotgun",
