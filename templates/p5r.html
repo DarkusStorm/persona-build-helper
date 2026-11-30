@@ -1,6 +1,84 @@
 {% extends 'base.html' %}
 
 {% block content %}
+{% for build in builds %}
+<article class="member-card">
+    <h3>{{ build.membro.nome }}</h3>
+    <p>{{ build.membro.tipo_arma }}</p>
+
+    {# Seção de Personas, Traits e Skills (Membros regulares e Akechi) #}
+    {% if build.personas %}
+    {% for persona in build.personas %}
+    <section class="persona-block">
+        <h4>{{ persona.dados.nome }} ({{ persona.dados.arcana }})</h4>
+
+        {% if persona.dados.trait_id %}
+        <p class="trait-info">
+            <strong data-chave="trait_label">Trait</strong> —
+            <strong class="traduzir-db" data-en="{{ persona.dados.trait_nome_en }}"
+                data-pt="{{ persona.dados.trait_nome_pt or persona.dados.trait_nome_en }}">
+                {{ persona.dados.trait_nome_en }}
+            </strong>:
+            <span class="traduzir-db" data-en="{{ persona.dados.trait_desc_en }}"
+                data-pt="{{ persona.dados.trait_desc_pt or persona.dados.trait_desc_en }}">
+                {{ persona.dados.trait_desc_en }}
+            </span>
+        </p>
+        {% endif %}
+
+        <ul>
+            {% for skill in persona.skills %}
+            <li>
+                <span class="traduzir-db" data-en="{{ skill.nome_en }}" data-pt="{{ skill.nome_pt or skill.nome_en }}">
+                    {{ skill.nome_en }}
+                </span>
+                —
+                <span class="traduzir-db" data-en="{{ skill.como_obter_en }}"
+                    data-pt="{{ skill.como_obter_pt or skill.como_obter_en }}">
+                    {{ skill.como_obter_en }}
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endfor %}
+
+    {# Aviso unificado para o Protagonista Wild Card (Ren Amamiya / Joker) #}
+    {% elif build.membro.wild_card %}
+    <p class="wildcard-notice" data-chave="joker_wildcard_desc">
+        Wild Card User: Flexible Persona slots and Traits (both depend on the equipped Persona). Check recommended
+        equipment below.
+    </p>
+    {% endif %}
+
+    {# Seção de Equipamentos (exibida para todos, incluindo o Joker) #}
+    {% if build.equipamentos %}
+    <h4 data-chave="rec_equip">Recommended Equipment</h4>
+    <ul>
+        {% for equip in build.equipamentos %}
+        <li>
+            <strong class="traduzir-db" data-en="{{ equip.nome_en }}" data-pt="{{ equip.nome_pt or equip.nome_en }}">
+                {{ equip.nome_en }}
+            </strong>
+            ({{ equip.atributos }}) —
+            <span class="traduzir-db" data-en="{{ equip.como_obter_en }}"
+                data-pt="{{ equip.como_obter_pt or equip.como_obter_en }}">
+                {{ equip.como_obter_en }}
+            </span>
+            {% if equip.nota_en %}
+            — <em class="traduzir-db" data-en="{{ equip.nota_en }}" data-pt="{{ equip.nota_pt or equip.nota_en }}">
+                {{ equip.nota_en }}
+            </em>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</article>
+{% endfor %}
+{% endblock %}
+
+<!--
     <h3>Joker</h3>
     <h3>Morgana (Zorro)</h3>
     <h3>Skull (Captain Kidd)</h3>
@@ -12,4 +90,4 @@
     <h3>Crow (Robin Hood)</h3>
     <h3>Violet (Cendrillon)</h3>
     <h3>Crow (Loki)</h3>
-{% endblock %}
+-->
