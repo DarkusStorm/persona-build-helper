@@ -7,13 +7,21 @@ from models.equipamento import Equipamento
 
 class PartyMember:
     @staticmethod
-    def criar(game_id: str, nome: str, tipo_equipamento: str, wild_card: bool, trait_id: int | None = None) -> int | None:
+    def criar(
+        game_id: str,
+        nome: str,
+        tipo_arma: str,
+        wild_card: bool = False,
+        trait_id: int | None = None,
+    ) -> int | None:
         query = """
-            INSERT INTO party_member (game_id, nome, tipo_equipamento, wild_card, trait_id)
+            INSERT INTO party_member (game_id, nome, tipo_arma, wild_card, trait_id)
             VALUES (?, ?, ?, ?, ?)
         """
         with Database() as db:
-            cursor = db.executar(query, (game_id, nome, tipo_equipamento, int(wild_card), trait_id))
+            cursor = db.executar(
+                query, (game_id, nome, tipo_arma, int(wild_card), trait_id)
+            )
             return cursor.lastrowid
 
     @staticmethod
@@ -69,7 +77,7 @@ class PartyMember:
                 """,
                 (member_id,),
             )
-            
+
             personas_com_skills = []
             for p in personas_rows:
                 skills = db.buscar_tudo(

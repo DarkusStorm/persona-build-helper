@@ -6,11 +6,10 @@ dist/
 wheels/
 *.egg-info
 
-# Virtual environments
-.venv
-
-# Enviroment variables
-.env
+# Virtual environments & environment variables
+*.venv
+*venv
+*.env
 
 # Databases
 *.db

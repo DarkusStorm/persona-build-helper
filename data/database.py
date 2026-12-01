@@ -64,8 +64,10 @@ def init_db(db_name: str = DB_PATH) -> None:
             nome_pt TEXT NOT NULL,
             descricao_en TEXT,
             descricao_pt TEXT,
-            custo TEXT,
-            elemento TEXT
+            custo_en TEXT,
+            custo_pt TEXT,
+            elemento_en TEXT,
+            elemento_pt TEXT
         );
 
         CREATE TABLE IF NOT EXISTS persona_skill (
@@ -84,7 +86,8 @@ def init_db(db_name: str = DB_PATH) -> None:
             categoria TEXT NOT NULL, -- 'weapon', 'ranged', 'armor', 'shoes', 'accessory'
             nome_en TEXT NOT NULL,
             nome_pt TEXT NOT NULL,
-            atributos TEXT,
+            atributos_en TEXT,
+            atributos_pt TEXT,
             como_obter_en TEXT,
             como_obter_pt TEXT,
             FOREIGN KEY (game_id) REFERENCES game(id)

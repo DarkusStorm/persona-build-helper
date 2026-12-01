@@ -159,6 +159,59 @@ a:focus-visible, select:focus-visible {
     border-radius: 4px;
 }
 
+/* Base textual para exibição das builds */
+.builds-container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.member-card {
+    background-color: #1a1a1a;
+    padding: 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    line-height: 1.6;
+}
+
+.member-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 0.5rem;
+}
+
+.member-card h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.info-box {
+    background-color: #242424;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 0.8rem;
+}
+
+.text-list {
+    list-style: disc;
+    padding-left: 1.4rem;
+}
+
+.text-list li {
+    margin-bottom: 0.35rem;
+}
+
+.muted {
+    color: #bbbbbb;
+    font-size: 0.9rem;
+}
+
 @media (min-width: 700px) {
     header {
         flex-direction: row;

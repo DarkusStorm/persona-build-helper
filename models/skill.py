@@ -12,16 +12,17 @@ class Skill:
         descricao_pt: str | None = None,
         custo_en: str | None = None,
         custo_pt: str | None = None,
-        elemento: str | None = None,
+        elemento_en: str | None = None,
+        elemento_pt: str | None = None
     ) -> int | None:
         query = """
-            INSERT INTO skill (nome_en, nome_pt, descricao_en, descricao_pt, custo_en, custo_pt, elemento)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO skill (nome_en, nome_pt, descricao_en, descricao_pt, custo_en, custo_pt, elemento_en, elemento_pt)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """
         with Database() as db:
             cursor = db.executar(
                 query,
-                (nome_en, nome_pt, descricao_en, descricao_pt, custo_en, custo_pt, elemento),
+                (nome_en, nome_pt, descricao_en, descricao_pt, custo_en, custo_pt, elemento_en, elemento_pt),
             )
             return cursor.lastrowid
 

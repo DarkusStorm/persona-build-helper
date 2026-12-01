@@ -1,90 +1,119 @@
 {% extends 'base.html' %}
 
 {% block content %}
-{% for build in builds %}
-<article class="member-card">
-    <h3>{{ build.membro.nome }}</h3>
-    <p>{{ build.membro.tipo_arma }}</p>
+<section class="builds-container">
+    {% for build in builds %}
+    <article class="member-card">
+        <h3>{{ build.membro.nome }} — <small>{{ build.membro.tipo_arma }}</small></h3>
 
-    {% if build.membro.trait_id %}
-    <div class="characteristic-box">
-        <h4>
-            <span data-chave="characteristic_label">Characteristic</span>:
-            <span class="traduzir-db" data-en="{{ build.membro.trait_nome_en }}"
-                data-pt="{{ build.membro.trait_nome_pt or build.membro.trait_nome_en }}">
-                {{ build.membro.trait_nome_en }}
-            </span>
-        </h4>
-        <p class="traduzir-db" data-en="{{ build.membro.trait_desc_en }}"
-            data-pt="{{ build.membro.trait_desc_pt or build.membro.trait_desc_en }}">
-            {{ build.membro.trait_desc_en }}
-        </p>
-        {% if build.membro.trait_obter_en %}
-        <small class="traduzir-db" data-en="{{ build.membro.trait_obter_en }}"
-            data-pt="{{ build.membro.trait_obter_pt or build.membro.trait_obter_en }}">
-            {{ build.membro.trait_obter_en }}
-        </small>
+        {# Characteristic do Personagem (P3R) #}
+        {% if build.membro.trait_id %}
+        <div class="info-box">
+            <p>
+                <strong data-chave="characteristic_label">Characteristic</strong>:
+                <strong class="traduzir-db"
+                        data-en="{{ build.membro.trait_nome_en }}"
+                        data-pt="{{ build.membro.trait_nome_pt or build.membro.trait_nome_en }}">
+                    {{ build.membro.trait_nome_en }}
+                </strong>
+            </p>
+            <p class="traduzir-db"
+               data-en="{{ build.membro.trait_desc_en }}"
+               data-pt="{{ build.membro.trait_desc_pt or build.membro.trait_desc_en }}">
+                {{ build.membro.trait_desc_en }}
+            </p>
+            {% if build.membro.trait_obter_en %}
+            <p class="muted">
+                <span class="traduzir-db"
+                      data-en="{{ build.membro.trait_obter_en }}"
+                      data-pt="{{ build.membro.trait_obter_pt or build.membro.trait_obter_en }}">
+                    {{ build.membro.trait_obter_en }}
+                </span>
+            </p>
+            {% endif %}
+        </div>
         {% endif %}
-    </div>
-    {% endif %}
 
-    {# Seção de Personas #}
-    {% if build.personas %}
-    {% for persona in build.personas %}
-    <h4>{{ persona.dados.nome }} ({{ persona.dados.arcana }})</h4>
-    <ul>
-        {% for skill in persona.skills %}
-        <li>
-            <span class="traduzir-db" data-en="{{ skill.nome_en }}" data-pt="{{ skill.nome_pt or skill.nome_en }}">
-                {{ skill.nome_en }}
-            </span>
-            —
-            <span class="traduzir-db" data-en="{{ skill.como_obter_en }}"
-                data-pt="{{ skill.como_obter_pt or skill.como_obter_en }}">
-                {{ skill.como_obter_en }}
-            </span>
-        </li>
-        {% endfor %}
-    </ul>
+        {# Personas e Skills #}
+        {% if build.personas %}
+            {% for persona in build.personas %}
+            <div class="info-box">
+                <h4>{{ persona.dados.nome }} ({{ persona.dados.arcana }})</h4>
+                <ul class="text-list">
+                    {% for skill in persona.skills %}
+                    <li>
+                        <strong class="traduzir-db"
+                                data-en="{{ skill.nome_en }}"
+                                data-pt="{{ skill.nome_pt or skill.nome_en }}">
+                            {{ skill.nome_en }}
+                        </strong>
+                        {% if skill.descricao_en %}
+                        — <span class="traduzir-db"
+                                data-en="{{ skill.descricao_en }}"
+                                data-pt="{{ skill.descricao_pt or skill.descricao_en }}">
+                            {{ skill.descricao_en }}
+                        </span>
+                        {% endif %}
+                        {% if skill.como_obter_en %}
+                        (<span class="traduzir-db"
+                               data-en="{{ skill.como_obter_en }}"
+                               data-pt="{{ skill.como_obter_pt or skill.como_obter_en }}">
+                            {{ skill.como_obter_en }}
+                        </span>)
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        {% elif build.membro.wild_card %}
+            <p class="info-box" data-chave="wildcard_desc">
+                Wild Card User: Flexible Persona slots. Check recommended equipment below.
+            </p>
+        {% endif %}
+
+        {# Equipamentos Recomendados #}
+        {% if build.equipamentos %}
+        <div class="info-box">
+            <h4 data-chave="rec_equip">Recommended Equipment</h4>
+            <ul class="text-list">
+                {% for equip in build.equipamentos %}
+                <li>
+                    [{{ equip.categoria }}]
+                    <strong class="traduzir-db"
+                            data-en="{{ equip.nome_en }}"
+                            data-pt="{{ equip.nome_pt or equip.nome_en }}">
+                        {{ equip.nome_en }}
+                    </strong>
+                    {% if equip.atributos_en %}
+                    — <span class="traduzir-db"
+                            data-en="{{ equip.atributos_en }}"
+                            data-pt="{{ equip.atributos_pt or equip.atributos_en }}">
+                        {{ equip.atributos_en }}
+                    </span>
+                    {% endif %}
+                    {% if equip.como_obter_en %}
+                    — <span class="traduzir-db"
+                            data-en="{{ equip.como_obter_en }}"
+                            data-pt="{{ equip.como_obter_pt or equip.como_obter_en }}">
+                        {{ equip.como_obter_en }}
+                    </span>
+                    {% endif %}
+                    {% if equip.nota_en %}
+                    — <em class="traduzir-db"
+                          data-en="{{ equip.nota_en }}"
+                          data-pt="{{ equip.nota_pt or equip.nota_en }}">
+                        {{ equip.nota_en }}
+                    </em>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </article>
+    {% else %}
+    <p>Nenhum registro encontrado no banco para Persona 3 Reload.</p>
     {% endfor %}
-    {% elif build.membro.wild_card %}
-    <p class="wildcard-notice" data-chave="wildcard_desc">
-        Wild Card User: Flexible Persona slots. Check recommended equipment below.
-    </p>
-    {% endif %}
-
-    {# Seção de Equipamentos (exibida para todos, incluindo os protagonistas) #}
-    {% if build.equipamentos %}
-    <h4 data-chave="rec_equip">Recommended Equipment</h4>
-    <ul>
-        {% for equip in build.equipamentos %}
-        <li>
-            <strong class="traduzir-db" data-en="{{ equip.nome_en }}" data-pt="{{ equip.nome_pt or equip.nome_en }}">
-                {{ equip.nome_en }}
-            </strong>
-            ({{ equip.atributos }}) —
-            <span class="traduzir-db" data-en="{{ equip.como_obter_en }}"
-                data-pt="{{ equip.como_obter_pt or equip.como_obter_en }}">
-                {{ equip.como_obter_en }}
-            </span>
-        </li>
-        {% endfor %}
-    </ul>
-    {% endif %}
-</article>
-{% endfor %}
+</section>
 {% endblock %}
-
-<!--
-    <h3>Makoto Yuki</h3>
-    <h3>Yukari Takeba (Io)</h3>
-    <h3>Junpei Iori (Hermes)</h3>
-    <h3>Akihiko Sanada (Polydeuces)</h3>
-    <h3>Mitsuru Kirijo (Penthesilea)</h3>
-    <h3>Fuuka Yamagishi (Lucia)</h3>
-    <h3>Aigis (Palladion)</h3>
-    <h3>Koromaru (Cerberus)</h3>
-    <h3>Ken Amada (Nemesis)</h3>
-    <h3>Shinjiro Aragaki (Castor)</h3>
-    <h3>Metis (Psyche)</h3>
-    -->

@@ -6,22 +6,22 @@
     <title>Persona Build Helper Tool</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='reset.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <script src="{{ url_for('static', filename='translations.js') }}"></script>
+    <script src="{{ url_for('static', filename='translations.js') }}" defer></script>
 </head>
 
 <body>
     <header>
         <h2><a href="/">Persona Build Helper Tool</a></h2>
         <ul>
-            <li id="P3R"><a href="{{ url_for('p3r') }}">Persona 3 Reload</a></alt></li>
+            <li id="P3R"><a href="{{ url_for('p3r') }}">Persona 3 Reload</a></li>
             <li id="P4G"><a href="{{ url_for('p4g') }}">Persona 4 Golden</a></li>
             <li id="P5R"><a href="{{ url_for('p5r') }}">Persona 5 Royal</a></li>
-            <li id="lang"><select name="language" id="language" class="select" onclick="optionSelect()">
-                <option value="en-us">🇺🇸 English</option>   
-                <option value="pt-br">🇧🇷 Português Brasileiro</option>
-            </select>
+            <li id="lang">
+                <select name="language" id="language" class="select" onchange="optionSelect()">
+                    <option value="en-us">🇺🇸 English</option>   
+                    <option value="pt-br">🇧🇷 Português Brasileiro</option>
+                </select>
             </li>
-            <!-- <li><nav id="data-theme" class="light"></nav></li> -->
         </ul>
     </header>
     <main>

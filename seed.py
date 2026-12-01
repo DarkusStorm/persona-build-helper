@@ -1,6 +1,6 @@
 import os
 
-from data.database import DB_PATH, init_db
+from data.database import DB_PATH, Database, init_db
 from models import (
     Equipamento,
     Game,
@@ -8,6 +8,7 @@ from models import (
     Persona,
     PersonaSkill,
     Skill,
+    Trait,
 )
 
 
@@ -29,14 +30,17 @@ def obter_ou_criar_skill(dados_skill: dict) -> int:
         nome_pt=dados_skill["nome_pt"],
         descricao_en=dados_skill.get("descricao_en"),
         descricao_pt=dados_skill.get("descricao_pt"),
-        custo=dados_skill.get("custo"),
-        elemento=dados_skill.get("elemento"),
+        custo_en=dados_skill.get("custo_en"),
+        custo_pt=dados_skill.get("custo_pt"),
+        elemento_en=dados_skill.get("elemento_en"),
+        elemento_pt=dados_skill.get("elemento_pt"),
     )
     assert skill_id is not None
     return skill_id
 
 
 def obter_ou_criar_equipamento(game_id: str, dados_equip: dict) -> int:
+    """Evita duplicar equipamentos compartilhados no mesmo jogo."""
     existente = Equipamento.buscar_por_nome(game_id, dados_equip["nome_en"])
     if existente:
         return existente["id"]
@@ -46,7 +50,8 @@ def obter_ou_criar_equipamento(game_id: str, dados_equip: dict) -> int:
         categoria=dados_equip["categoria"],
         nome_en=dados_equip["nome_en"],
         nome_pt=dados_equip["nome_pt"],
-        atributos=dados_equip.get("atributos"),
+        atributos_en=dados_equip.get("atributos_en"),
+        atributos_pt=dados_equip.get("atributos_pt"),
         como_obter_en=dados_equip.get("como_obter_en"),
         como_obter_pt=dados_equip.get("como_obter_pt"),
     )
@@ -54,25 +59,56 @@ def obter_ou_criar_equipamento(game_id: str, dados_equip: dict) -> int:
     return equip_id
 
 
+def obter_ou_criar_trait(game_id: str, dados_trait: dict | None) -> int | None:
+    """Busca ou cria uma Trait/Characteristic no respectivo jogo."""
+    if not dados_trait:
+        return None
+
+    with Database() as db:
+        existente = db.buscar_um(
+            "SELECT id FROM trait WHERE game_id = ? AND nome_en = ?",
+            (game_id, dados_trait["nome_en"]),
+        )
+        if existente:
+            return existente["id"]
+
+    return Trait.criar(
+        game_id=game_id,
+        nome_en=dados_trait["nome_en"],
+        nome_pt=dados_trait["nome_pt"],
+        descricao_en=dados_trait.get("descricao_en"),
+        descricao_pt=dados_trait.get("descricao_pt"),
+        como_obter_en=dados_trait.get("como_obter_en"),
+        como_obter_pt=dados_trait.get("como_obter_pt"),
+    )
+
+
 def popular_jogo(game_id: str, titulo: str, elenco: list[dict]) -> None:
-    """Insere um jogo e toda a cadeia de membros, personas, skills e equipamentos."""
+    """Insere um jogo e toda a cadeia de membros, traits, personas, skills e equipamentos."""
     Game.criar(game_id, titulo)
 
     for membro in elenco:
+        membro_trait_id = obter_ou_criar_trait(game_id, membro.get("trait"))
+
         member_id = PartyMember.criar(
             game_id=game_id,
             nome=membro["nome"],
-            tipo_equipamento=membro["tipo_equipamento"],
+            tipo_arma=membro["tipo_arma"],
+            wild_card=membro.get("wild_card", False),
+            trait_id=membro_trait_id,
         )
         assert member_id is not None
 
         # Cadastra as Personas e suas respectivas Skills
         for persona_data in membro.get("personas", []):
+            persona_trait_id = obter_ou_criar_trait(game_id, persona_data.get("trait"))
+
             persona_id = Persona.criar(
                 party_member_id=member_id,
-                nome=persona_data["nome"],
-                arcana=persona_data["arcana"],
+                nome=persona_data.get("nome") or persona_data["nome_en"],
+                arcana=persona_data.get("arcana") or persona_data.get("arcana_en"),
                 estagio=persona_data.get("estagio", 1),
+                trait_id=persona_trait_id,
             )
             assert persona_id is not None
 
@@ -81,24 +117,20 @@ def popular_jogo(game_id: str, titulo: str, elenco: list[dict]) -> None:
                 PersonaSkill.vincular(
                     persona_id=persona_id,
                     skill_id=skill_id,
-                    nivel_aprendizado=skill_entry.get("nivel", 1),
                     como_obter_en=skill_entry.get("como_obter_en"),
                     como_obter_pt=skill_entry.get("como_obter_pt"),
                 )
 
-        # Cadastra os Equipamentos recomendados
-        for equip in membro.get("equipamentos", []):
-            Equipamento.criar(
+        # Cadastra e vincula os Equipamentos recomendados
+        for equip_entry in membro.get("equipamentos", []):
+            equip_id = obter_ou_criar_equipamento(game_id, equip_entry["item"])
+            Equipamento.vincular_membro(
                 party_member_id=member_id,
-                nome_en=equip["nome_en"],
-                nome_pt=equip["nome_pt"],
-                atributos=equip.get("atributos"),
-                como_obter_en=equip.get("como_obter_en"),
-                como_obter_pt=equip.get("como_obter_pt"),
+                equipamento_id=equip_id,
+                nota_en=equip_entry.get("nota_en"),
+                nota_pt=equip_entry.get("nota_pt"),
             )
 
-
-# A preencher com personagens e equipamentos.
 
 DADOS_P3R = [
     {
@@ -135,8 +167,8 @@ DADOS_P3R = [
                     "categoria": "weapon",
                     "nome_en": "Deus Xiphos",
                     "nome_pt": "Deus Xiphos",
-                    "atributos_en": "ATK 360 / HIT 99 / +Ignore Resistances + Strength +7 (Physical Builds)",
-                    "atributos_pt": "ATK 360 / HIT 99 / +Ignora Resistências + Força +7 (Builds Físicas)",
+                    "atributos_en": "ATK 360 / HIT 99 / +Ignore Resistances + Strength +7",
+                    "atributos_pt": "ATK 360 / HIT 99 / +Ignora Resistências + Força +7",
                     "como_obter_en": "Mayoido Antiques (Michael)",
                     "como_obter_pt": "Antiquário Mayoido (Miguel)",
                 },
@@ -178,15 +210,13 @@ DADOS_P3R = [
             "nome_pt": "Ápice Curativo",
             "descricao_en": "Reduces the SP cost of recovery skills to 25% of their normal SP cost.",
             "descricao_pt": "Reduz o custo de PE de habilidades de cura para 25% de seu custo de PE normal.",
-            "como_obter_en": "Do 6 dorm activities with Yukari during nighttime (3 cooking and 3 watching DVD)",
+            "como_obter_en": "Do 6 dorm activities with Yukari during nighttime (3 cooking and 3 watching DVD).",
             "como_obter_pt": "Realize 6 atividades de dormitório com Yukari durante a noite (3 cozinhando e 3 assistindo DVD).",
         },
         "personas": [
             {
-                "nome_en": "Isis (Io)",
-                "nome_pt": "Isis (Io)",
-                "arcana_en": "Lovers",
-                "arcana_pt": "Enamorados",
+                "nome": "Isis (Io)",
+                "arcana": "Lovers",
                 "estagio": 1,
                 "skills": [
                     {
@@ -269,7 +299,7 @@ DADOS_P3R = [
                             "descricao_pt": "Diminui a Precisão/Evasão de todos os inimigos por 3 turnos.",
                             "custo_en": "24 SP",
                             "custo_pt": "24 PE",
-                            "elemento_en": "Suporte",
+                            "elemento_en": "Support",
                             "elemento_pt": "Suporte",
                         },
                     },
@@ -283,7 +313,7 @@ DADOS_P3R = [
                             "descricao_pt": "Nega resistência a Vento de todos os inimigos por 3 turnos.",
                             "custo_en": "12 SP",
                             "custo_pt": "12 PE",
-                            "elemento_en": "Suporte",
+                            "elemento_en": "Support",
                             "elemento_pt": "Suporte",
                         },
                     },
@@ -295,6 +325,8 @@ DADOS_P3R = [
                             "nome_pt": "Ampliar Vento",
                             "descricao_en": "Automatically strengthen Wind skills by 50%. Can stack.",
                             "descricao_pt": "Automaticamente fortalece habilidades de Vento em 50%. Acumula.",
+                            "custo_en": None,
+                            "custo_pt": None,
                             "elemento_en": "Passive",
                             "elemento_pt": "Passiva",
                         },
@@ -326,11 +358,11 @@ DADOS_P3R = [
                     "atributos_en": "DEF 375 / +High physical damage reduction",
                     "atributos_pt": "DEF 375 / +Alta redução de dano físico",
                     "como_obter_en": "Mayoido Antiques (Susano-o)",
-                    "como_obter_pt": "Mayoido Antiques (Susano-o)",
+                    "como_obter_pt": "Antiquário Mayoido (Susano-o)",
                 },
             },
             {
-                "nota_en": "Generally good, higher DEF available.",
+                "nota_en": "Generally good, highest DEF available.",
                 "nota_pt": "Bom no geral, maior DEF disponível.",
                 "item": {
                     "categoria": "armor",
@@ -364,17 +396,15 @@ DADOS_P3R = [
         "trait": {
             "nome_en": "Critical Amp",
             "nome_pt": "Ampliar Crítico",
-            "descricao_en": "Greatly raises critical rate and greatly increasses critical hit strength.",
+            "descricao_en": "Greatly raises critical rate and greatly increases critical hit strength.",
             "descricao_pt": "Aumenta muito a chance de crítico e a força do acerto crítico.",
             "como_obter_en": "Do 6 dorm activities with Junpei during nighttime (3 gardening and 3 reading).",
             "como_obter_pt": "Faça 6 atividades de dormitório com Junpei durante a noite (3 de jardinagem e 3 lendo).",
         },
         "personas": [
             {
-                "nome_en": "Trismegistus (Hermes)",
-                "nome_pt": "Trismegisto (Hermes)",
-                "arcana_en": "Magician",
-                "arcana_pt": "Mago",
+                "nome": "Trismegistus (Hermes)",
+                "arcana": "Magician",
                 "estagio": 1,
                 "skills": [
                     {
@@ -388,39 +418,29 @@ DADOS_P3R = [
                             "custo_en": "20% HP",
                             "custo_pt": "20% PV",
                             "elemento_en": "Slash",
-                            "elemento_pt": "Cortante"
+                            "elemento_pt": "Cortante",
                         },
                     }
                 ],
             }
         ],
+        "equipamentos": [],
     },
 ]
 
 DADOS_P4G = [
     {
         "nome": "Chie Satonaka",
-        "tipo_equipamento": "Greaves",
+        "tipo_arma": "Greaves",
+        "wild_card": False,
+        "trait": None,
         "personas": [
             {
-                "nome": "Tomoe",
+                "nome": "Haraedo-no-Okami (Tomoe)",
                 "arcana": "Chariot",
                 "estagio": 1,
-                "skills": [],
-            },
-            {
-                "nome": "Suzuka Gongen",
-                "arcana": "Chariot",
-                "estagio": 2,
-                "skills": [],
-            },
-            {
-                "nome": "Haraedo-no-Okami",
-                "arcana": "Chariot",
-                "estagio": 3,
                 "skills": [
                     {
-                        "nivel": 75,
                         "como_obter_en": "Third Awakening (Winter Event)",
                         "como_obter_pt": "Terceiro Despertar (Evento de Inverno)",
                         "skill": {
@@ -428,8 +448,10 @@ DADOS_P4G = [
                             "nome_pt": "Agito do Dragão",
                             "descricao_en": "Increases party's Attack, Defense and Agility for 3 turns.",
                             "descricao_pt": "Aumenta Ataque, Defesa e Agilidade do grupo por 3 turnos.",
-                            "custo": "150 SP",
-                            "elemento": "Support",
+                            "custo_en": "150 SP",
+                            "custo_pt": "150 PE",
+                            "elemento_en": "Support",
+                            "elemento_pt": "Suporte",
                         },
                     },
                 ],
@@ -437,11 +459,17 @@ DADOS_P4G = [
         ],
         "equipamentos": [
             {
-                "nome_en": "Moses Sandals",
-                "nome_pt": "Sandálias de Moisés",
-                "atributos": "ATK 402 / HIT 95 / Critical Rate Up (High)",
-                "como_obter_en": "Defeat The Reaper",
-                "como_obter_pt": "Derrote O Ceifador (The Reaper)",
+                "nota_en": None,
+                "nota_pt": None,
+                "item": {
+                    "categoria": "weapon",
+                    "nome_en": "Moses Sandals",
+                    "nome_pt": "Sandálias de Moisés",
+                    "atributos_en": "ATK 402 / HIT 95 / Critical Rate Up (High)",
+                    "atributos_pt": "ATK 402 / HIT 95 / Taxa de Crítico Aumentada (Alta)",
+                    "como_obter_en": "Defeat The Reaper",
+                    "como_obter_pt": "Derrote O Ceifador (The Reaper)",
+                },
             }
         ],
     },
@@ -454,31 +482,26 @@ DADOS_P5R = [
         "wild_card": True,
         "trait": None,
         "personas": [],
-        "equipamentos": [...],
+        "equipamentos": [],
     },
     {
         "nome": "Ryuji Sakamoto",
-        "tipo_equipamento": "Bludgeon / Shotgun",
+        "tipo_arma": "Bludgeon",
+        "wild_card": False,
+        "trait": None,
         "personas": [
             {
-                "nome": "Captain Kidd",
+                "nome": "William (Captain Kidd)",
                 "arcana": "Chariot",
                 "estagio": 1,
-                "skills": [],
-            },
-            {
-                "nome": "Seiten Taisei",
-                "arcana": "Chariot",
-                "estagio": 2,
-                "skills": [],
-            },
-            {
-                "nome": "William",
-                "arcana": "Chariot",
-                "estagio": 3,
+                "trait": {
+                    "nome_en": "Raging Temper",
+                    "nome_pt": "Temperamento Furioso",
+                    "descricao_en": "Increases Physical attack damage by 40% for all allies.",
+                    "descricao_pt": "Aumenta o dano de ataques físicos em 40% para todos os aliados.",
+                },
                 "skills": [
                     {
-                        "nivel": 75,
                         "como_obter_en": "Third Awakening (Third Semester)",
                         "como_obter_pt": "Terceiro Despertar (Terceiro Semestre)",
                         "skill": {
@@ -486,8 +509,10 @@ DADOS_P5R = [
                             "nome_pt": "Espírito de Luta",
                             "descricao_en": "Next Physical attack deals more than double damage for all allies.",
                             "descricao_pt": "Próximo ataque físico causa mais que o dobro de dano para todos os aliados.",
-                            "custo": "80 SP",
-                            "elemento": "Support",
+                            "custo_en": "80 SP",
+                            "custo_pt": "80 PE",
+                            "elemento_en": "Support",
+                            "elemento_pt": "Suporte",
                         },
                     },
                 ],
@@ -495,11 +520,17 @@ DADOS_P5R = [
         ],
         "equipamentos": [
             {
-                "nome_en": "Imprisoned Mjolnir",
-                "nome_pt": "Mjolnir Aprisionado",
-                "atributos": "ATK 324 / ACC 90 / Elec Damage +25%",
-                "como_obter_en": "Electric Chair: Thor (Fusion Alarm)",
-                "como_obter_pt": "Cadeira Elétrica: Thor (Alarme de Fusão)",
+                "nota_en": None,
+                "nota_pt": None,
+                "item": {
+                    "categoria": "weapon",
+                    "nome_en": "Imprisoned Mjolnir",
+                    "nome_pt": "Mjolnir Aprisionado",
+                    "atributos_en": "ATK 324 / ACC 90 / Elec Damage +25%",
+                    "atributos_pt": "ATK 324 / ACC 90 / Dano Elétrico +25%",
+                    "como_obter_en": "Electric Chair: Thor (Fusion Alarm)",
+                    "como_obter_pt": "Cadeira Elétrica: Thor (Alarme de Fusão)",
+                },
             }
         ],
     },

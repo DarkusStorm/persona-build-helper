@@ -7,23 +7,36 @@ app = Flask(__name__)
 
 init_db()
 
-@app.route('/')
+
+def carregar_builds(game_id: str) -> list[dict]:
+    membros = PartyMember.buscar_por_jogo(game_id)
+    builds = []
+    for m in membros:
+        build = PartyMember.buscar_build_completa(m["id"])
+        if build is not None:
+            builds.append(build)
+    return builds
+
+
+@app.route("/")
 def index():
-    return render_template('index.html')
+    return render_template("index.html")
 
-@app.route('/p3r')
+
+@app.route("/p3r")
 def p3r():
-    membros = PartyMember.buscar_por_jogo('p3r')
-    builds = [PartyMember.buscar_build_completa(m['id']) for m in membros]
-    return render_template('p3r.html')
+    return render_template("p3r.html", builds=carregar_builds("p3r"))
 
-@app.route('/p4g')
+
+@app.route("/p4g")
 def p4g():
-    return render_template('p4g.html')
+    return render_template("p4g.html", builds=carregar_builds("p4g"))
 
-@app.route('/p5r')
+
+@app.route("/p5r")
 def p5r():
-    return render_template('p5r.html')
+    return render_template("p5r.html", builds=carregar_builds("p5r"))
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     app.run(debug=True)
