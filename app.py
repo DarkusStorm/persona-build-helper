@@ -25,17 +25,17 @@ def index():
 
 @app.route("/p3r")
 def p3r():
-    return render_template("p3r.html", builds=carregar_builds("p3r"))
+    return render_template("p3r.html", builds=carregar_builds("p3r"), game_id="p3r")
 
 
 @app.route("/p4g")
 def p4g():
-    return render_template("p4g.html", builds=carregar_builds("p4g"))
+    return render_template("p4g.html", builds=carregar_builds("p4g"), game_id="p4g")
 
 
 @app.route("/p5r")
 def p5r():
-    return render_template("p5r.html", builds=carregar_builds("p5r"))
+    return render_template("p5r.html", builds=carregar_builds("p5r"), game_id="p5r")
 
 
 if __name__ == "__main__":

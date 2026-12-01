@@ -229,3 +229,45 @@ a:focus-visible, select:focus-visible {
         font-size: 1.6rem;
     }
 }
+
+.elem-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background-color: #27272c;
+    border: 1px solid currentColor;
+}
+
+.elem-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.elem-fallback {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.elem-slash, .elem-strike, .elem-pierce, .elem-physical { color: #fb923c; }
+.elem-gun      { color: #facc15; }
+.elem-fire     { color: #f87171; }
+.elem-ice      { color: #38bdf8; }
+.elem-elec     { color: #fde047; }
+.elem-wind     { color: #4ade80; }
+.elem-psy      { color: #f472b6; }
+.elem-nuke     { color: #60a5fa; }
+.elem-light    { color: #fef08a; }
+.elem-bless    { color: #fbbf24; }
+.elem-dark     { color: #c084fc; }
+.elem-curse    { color: #ef4444; }
+.elem-almighty { color: #f4f4f5; }
+.elem-recovery { color: #34d399; }
+.elem-support  { color: #818cf8; }
+.elem-passive  { color: #a1a1aa; }

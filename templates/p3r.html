@@ -1,125 +1,233 @@
 {% extends 'base.html' %}
+{% from 'macros/elements.html' import badge_elemento %}
 
 {% block content %}
-<section class="builds-container">
+{# Define a lista de elementos de afinidade específica de cada jogo #}
+{% if game_id == 'p3r' %}
+    {% set lista_afinidades = ['Slash', 'Strike', 'Pierce', 'Fire', 'Ice', 'Elec', 'Wind', 'Light', 'Dark'] %}
+{% elif game_id == 'p4g' %}
+    {% set lista_afinidades = ['Physical', 'Fire', 'Ice', 'Elec', 'Wind', 'Light', 'Dark'] %}
+{% else %}
+    {% set lista_afinidades = ['Physical', 'Gun', 'Fire', 'Ice', 'Elec', 'Wind', 'Psy', 'Nuke', 'Bless', 'Curse'] %}
+{% endif %}
+
+<section class="builds-container theme-{{ game_id or 'p3r' }}">
     {% for build in builds %}
-    <article class="member-card">
-        <h3>{{ build.membro.nome }} —
-            {% if build.membro.tipo_arma_en %}
-            <small class="traduzir-db" data-en="{{ build.membro.tipo_arma_en }}"
-                data-pt="{{ build.membro.tipo_arma_pt or build.membro.tipo_arma_pt }}">
-                {{ build.membro.tipo_arma_en }}
-            </small>
-        {% endif %}
-        </h3>
+    {% set sprite_slug = build.membro.nome | lower | replace(' ', '_') %}
+    {% set afinidades = build.afinidades or {} %}
 
-        {# Characteristic do Personagem (P3R) #}
-        {% if build.membro.trait_id %}
-        <div class="info-box">
-            <p>
-                <strong data-chave="characteristic_label">Characteristic</strong>:
-                <strong class="traduzir-db" data-en="{{ build.membro.trait_nome_en }}"
-                    data-pt="{{ build.membro.trait_nome_pt or build.membro.trait_nome_en }}">
-                    {{ build.membro.trait_nome_en }}
-                </strong>
-            </p>
-            <p class="traduzir-db" data-en="{{ build.membro.trait_desc_en }}"
-                data-pt="{{ build.membro.trait_desc_pt or build.membro.trait_desc_en }}">
-                {{ build.membro.trait_desc_en }}
-            </p>
-            {% if build.membro.trait_obter_en %}
-            <p class="muted">
-                <span class="traduzir-db" data-en="{{ build.membro.trait_obter_en }}"
-                    data-pt="{{ build.membro.trait_obter_pt or build.membro.trait_obter_en }}">
-                    {{ build.membro.trait_obter_en }}
-                </span>
-            </p>
+    <article class="character-profile" id="char-{{ build.membro.id }}">
+        
+        {# === TOPO ESTILO LUFEL.NET: DADOS BÁSICOS À ESQUERDA + SPRITE À DIREITA === #}
+        <div class="character-hero">
+            <div class="hero-info">
+                <div class="hero-header">
+                    <span class="game-tag">{{ (game_id or 'p3r') | upper }}</span>
+                    <h3>{{ build.membro.nome }}</h3>
+                    {% if build.membro.tipo_arma_en %}
+                    <span class="weapon-pill">
+                        <span data-chave="weapon_label">Weapon</span>:
+                        <strong class="traduzir-db"
+                                data-en="{{ build.membro.tipo_arma_en }}"
+                                data-pt="{{ build.membro.tipo_arma_pt or build.membro.tipo_arma_en }}">
+                            {{ build.membro.tipo_arma_en }}
+                        </strong>
+                    </span>
+                    {% endif %}
+                </div>
+
+                {# Tabela de Afinidades Elementais #}
+                <div class="affinity-block">
+                    <h4 class="section-label" data-chave="affinities_label">Elemental Affinities</h4>
+                    <div class="affinity-grid">
+                        {% for elem in lista_afinidades %}
+                        {% set status = (afinidades.get(elem) or '-') | lower %}
+                        <div class="affinity-cell status-{{ status }}">
+                            {{ badge_elemento(elem, game_id or 'p3r', apenas_icone=true) }}
+                            <span class="affinity-val"
+                                  {% if status != '-' %}data-chave="aff_{{ status }}"{% endif %}>
+                                {{ status | upper }}
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {# Characteristic (P3R) ou Aviso Wild Card (P5R) #}
+                {% if build.membro.trait_id %}
+                <div class="trait-card">
+                    <div class="trait-title">
+                        <span class="trait-tag" data-chave="characteristic_label">Characteristic</span>
+                        <strong class="traduzir-db"
+                                data-en="{{ build.membro.trait_nome_en }}"
+                                data-pt="{{ build.membro.trait_nome_pt or build.membro.trait_nome_en }}">
+                            {{ build.membro.trait_nome_en }}
+                        </strong>
+                    </div>
+                    <p class="traduzir-db"
+                       data-en="{{ build.membro.trait_desc_en }}"
+                       data-pt="{{ build.membro.trait_desc_pt or build.membro.trait_desc_en }}">
+                        {{ build.membro.trait_desc_en }}
+                    </p>
+                    {% if build.membro.trait_obter_en %}
+                    <small class="muted traduzir-db"
+                           data-en="{{ build.membro.trait_obter_en }}"
+                           data-pt="{{ build.membro.trait_obter_pt or build.membro.trait_obter_en }}">
+                        {{ build.membro.trait_obter_en }}
+                    </small>
+                    {% endif %}
+                </div>
+                {% elif build.membro.wild_card %}
+                <div class="trait-card">
+                    <p data-chave="wildcard_desc">
+                        Wild Card User: Flexible Persona slots. Check recommended equipment below.
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            {# Coluna Direita: Sprite / Arte do Personagem #}
+            <div class="hero-sprite">
+                <div class="sprite-backdrop"></div>
+                <img src="{{ url_for('static', filename='img/sprites/' ~ (game_id or 'p3r') ~ '/' ~ sprite_slug ~ '.png') }}"
+                     alt="{{ build.membro.nome }}"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="sprite-placeholder" style="display: none;">
+                    <span>{{ build.membro.nome }}</span>
+                    <small>static/img/sprites/{{ game_id or 'p3r' }}/{{ sprite_slug }}.png</small>
+                </div>
+            </div>
+        </div>
+
+        {# === ÁREA DE SCROLL: SKILLS E EQUIPAMENTOS IDEAIS === #}
+        <div class="build-sections">
+            
+            {# Bloco de Personas e Skills #}
+            {% if build.personas %}
+            <section class="build-panel">
+                <h4 class="panel-title" data-chave="rec_skills">Recommended Skills</h4>
+                {% for persona in build.personas %}
+                <div class="persona-header">
+                    <strong>{{ persona.dados.nome }}</strong>
+                    {% if persona.dados.arcana_en %}
+                    <span class="arcana-pill">
+                        (<span class="traduzir-db"
+                               data-en="{{ persona.dados.arcana_en }}"
+                               data-pt="{{ persona.dados.arcana_pt or persona.dados.arcana_en }}">{{ persona.dados.arcana_en }}</span>)
+                    </span>
+                    {% endif %}
+                </div>
+
+                {# Trait da Persona (para o P5R) #}
+                {% if persona.dados.trait_id %}
+                <div class="trait-card persona-trait">
+                    <div class="trait-title">
+                        <span class="trait-tag" data-chave="trait_label">Trait</span>
+                        <strong class="traduzir-db"
+                                data-en="{{ persona.dados.trait_nome_en }}"
+                                data-pt="{{ persona.dados.trait_nome_pt or persona.dados.trait_nome_en }}">
+                            {{ persona.dados.trait_nome_en }}
+                        </strong>
+                    </div>
+                    <p class="traduzir-db"
+                       data-en="{{ persona.dados.trait_desc_en }}"
+                       data-pt="{{ persona.dados.trait_desc_pt or persona.dados.trait_desc_en }}">
+                        {{ persona.dados.trait_desc_en }}
+                    </p>
+                </div>
+                {% endif %}
+
+                <div class="skills-list">
+                    {% for skill in persona.skills %}
+                    <div class="skill-row">
+                        <div class="skill-main">
+                            {{ badge_elemento(skill.elemento_en, game_id or 'p3r') }}
+                            <strong class="skill-name traduzir-db"
+                                    data-en="{{ skill.nome_en }}"
+                                    data-pt="{{ skill.nome_pt or skill.nome_en }}">
+                                {{ skill.nome_en }}
+                            </strong>
+                            {% if skill.custo_en %}
+                            <span class="cost-pill traduzir-db"
+                                  data-en="{{ skill.custo_en }}"
+                                  data-pt="{{ skill.custo_pt or skill.custo_en }}">
+                                {{ skill.custo_en }}
+                            </span>
+                            {% endif %}
+                        </div>
+                        {% if skill.descricao_en %}
+                        <p class="skill-desc traduzir-db"
+                           data-en="{{ skill.descricao_en }}"
+                           data-pt="{{ skill.descricao_pt or skill.descricao_en }}">
+                            {{ skill.descricao_en }}
+                        </p>
+                        {% endif %}
+                        {% if skill.como_obter_en %}
+                        <span class="obtain-tag traduzir-db"
+                              data-en="{{ skill.como_obter_en }}"
+                              data-pt="{{ skill.como_obter_pt or skill.como_obter_en }}">
+                            {{ skill.como_obter_en }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </section>
             {% endif %}
-        </div>
-        {% endif %}
 
-        {# Personas e Skills #}
-        {% if build.personas %}
-        {% for persona in build.personas %}
-        <div class="info-box">
-            <h4>{{ persona.dados.nome }} (<span class="traduzir-db" data-en="{{ persona.dados.arcana_en }}"
-                    data-pt="{{ persona.dados.arcana_pt }}">
-                    {{ persona.dados.arcana_en }}
-                </span>)
-            </h4>
-            <ul class=" text-list">
-                {% for skill in persona.skills %}
-                <li>
-                    <strong class="traduzir-db" data-en="{{ skill.nome_en }}"
-                        data-pt="{{ skill.nome_pt or skill.nome_en }}">
-                        {{ skill.nome_en }}
-                    </strong>
-                    {% if skill.descricao_en %}
-                    — <span class="traduzir-db" data-en="{{ skill.descricao_en }}"
-                        data-pt="{{ skill.descricao_pt or skill.descricao_en }}">
-                        {{ skill.descricao_en }}
-                    </span>
-                    {% endif %}
-                    {% if skill.como_obter_en %}
-                    (<span class="traduzir-db" data-en="{{ skill.como_obter_en }}"
-                        data-pt="{{ skill.como_obter_pt or skill.como_obter_en }}">
-                        {{ skill.como_obter_en }}
-                    </span>)
-                    {% endif %}
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
-        {% endfor %}
-        {% elif build.membro.wild_card %}
-        <p class="info-box" data-chave="wildcard_desc">
-            Wild Card User: Flexible Persona slots. Check recommended equipment below.
-        </p>
-        {% endif %}
+            {# Bloco de Equipamentos Recomendados #}
+            {% if build.equipamentos %}
+            <section class="build-panel">
+                <h4 class="panel-title" data-chave="rec_equip">Recommended Equipment</h4>
+                <div class="equip-grid">
+                    {% for equip in build.equipamentos %}
+                    <div class="equip-card">
+                        <div class="equip-top">
+                            {% if equip.categoria_en %}
+                            <span class="cat-badge traduzir-db"
+                                  data-en="{{ equip.categoria_en }}"
+                                  data-pt="{{ equip.categoria_pt or equip.categoria_en }}">
+                                {{ equip.categoria_en }}
+                            </span>
+                            {% endif %}
+                            <strong class="traduzir-db"
+                                    data-en="{{ equip.nome_en }}"
+                                    data-pt="{{ equip.nome_pt or equip.nome_en }}">
+                                {{ equip.nome_en }}
+                            </strong>
+                        </div>
+                        {% if equip.atributos_en %}
+                        <p class="equip-stats traduzir-db"
+                           data-en="{{ equip.atributos_en }}"
+                           data-pt="{{ equip.atributos_pt or equip.atributos_en }}">
+                            {{ equip.atributos_en }}
+                        </p>
+                        {% endif %}
+                        <div class="equip-footer">
+                            {% if equip.como_obter_en %}
+                            <span class="obtain-tag traduzir-db"
+                                  data-en="{{ equip.como_obter_en }}"
+                                  data-pt="{{ equip.como_obter_pt or equip.como_obter_en }}">
+                                {{ equip.como_obter_en }}
+                            </span>
+                            {% endif %}
+                            {% if equip.nota_en %}
+                            <em class="note-tag traduzir-db"
+                                data-en="{{ equip.nota_en }}"
+                                data-pt="{{ equip.nota_pt or equip.nota_en }}">
+                                {{ equip.nota_en }}
+                            </em>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
 
-        {# Equipamentos Recomendados #}
-        {% if build.equipamentos %}
-        <div class="info-box">
-            <h4 data-chave="rec_equip">Recommended Equipment</h4>
-            <ul class="text-list">
-                {% for equip in build.equipamentos %}
-                <li>
-                    {% if equip.categoria_en %}
-                    [<span class="traduzir-db" data-en="{{ equip.categoria_en }}"
-                        data-pt="{{ equip.categoria_pt or equip.atributos_en }}">
-                        {{ equip.categoria_en }}
-                    </span>]
-                    {% endif %}
-                    <strong class="traduzir-db" data-en="{{ equip.nome_en }}"
-                        data-pt="{{ equip.nome_pt or equip.nome_en }}">
-                        {{ equip.nome_en }}
-                    </strong>
-                    {% if equip.atributos_en %}
-                    — <span class="traduzir-db" data-en="{{ equip.atributos_en }}"
-                        data-pt="{{ equip.atributos_pt or equip.atributos_en }}">
-                        {{ equip.atributos_en }}
-                    </span>
-                    {% endif %}
-                    {% if equip.como_obter_en %}
-                    — <span class="traduzir-db" data-en="{{ equip.como_obter_en }}"
-                        data-pt="{{ equip.como_obter_pt or equip.como_obter_en }}">
-                        {{ equip.como_obter_en }}
-                    </span>
-                    {% endif %}
-                    {% if equip.nota_en %}
-                    — <em class="traduzir-db" data-en="{{ equip.nota_en }}"
-                        data-pt="{{ equip.nota_pt or equip.nota_en }}">
-                        {{ equip.nota_en }}
-                    </em>
-                    {% endif %}
-                </li>
-                {% endfor %}
-            </ul>
         </div>
-        {% endif %}
     </article>
-    {% else %}
-    <p>Nenhum registro encontrado no banco para Persona 3 Reload.</p>
     {% endfor %}
 </section>
 {% endblock %}

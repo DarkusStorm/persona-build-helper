@@ -1,0 +1,18 @@
+{% macro badge_elemento(elemento_en, game_id, apenas_icone=false, ext='svg') %}
+{% set jogo = (game_id or 'p3r') | lower | trim %}
+{% set nome_base = elemento_en or 'Passive' %}
+{% set slug = nome_base | lower | trim | replace(' ', '_') %}
+{% set caminho_img = 'img/elements/' ~ jogo ~ '/' ~ slug ~ '.' ~ ext %}
+
+<span class="elem-badge elem-{{ slug }}" title="{{ nome_base }}">
+    <img class="elem-icon"
+         src="{{ url_for('static', filename=caminho_img) }}"
+         alt="{{ nome_base }}"
+         onerror="this.style.display='none'; if (this.nextElementSibling && this.nextElementSibling.classList.contains('elem-fallback')) { this.nextElementSibling.style.display='inline'; }">
+    {% if apenas_icone %}
+        <span class="elem-fallback" style="display: none;">{{ nome_base[:3] | upper }}</span>
+    {% else %}
+        <span data-chave="elem_{{ slug }}">{{ nome_base }}</span>
+    {% endif %}
+</span>
+{% endmacro %}
