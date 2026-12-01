@@ -7,11 +7,11 @@ from models.skill import Skill
 from models.trait import Trait
 
 __all__ = [
+    "Equipamento",
     "Game",
     "PartyMember",
     "Persona",
-    "Skill",
     "PersonaSkill",
-    "Equipamento",
+    "Skill",
     "Trait",
 ]
