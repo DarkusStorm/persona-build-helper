@@ -10,17 +10,18 @@ class PartyMember:
     def criar(
         game_id: str,
         nome: str,
-        tipo_arma: str,
+        tipo_arma_en: str,
+        tipo_arma_pt: str,
         wild_card: bool = False,
         trait_id: int | None = None,
     ) -> int | None:
         query = """
-            INSERT INTO party_member (game_id, nome, tipo_arma, wild_card, trait_id)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO party_member (game_id, nome, tipo_arma_en, tipo_arma_pt, wild_card, trait_id)
+            VALUES (?, ?, ?, ?, ?, ?)
         """
         with Database() as db:
             cursor = db.executar(
-                query, (game_id, nome, tipo_arma, int(wild_card), trait_id)
+                query, (game_id, nome, tipo_arma_en, tipo_arma_pt, int(wild_card), trait_id)
             )
             return cursor.lastrowid
 

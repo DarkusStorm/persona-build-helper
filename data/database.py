@@ -40,7 +40,8 @@ def init_db(db_name: str = DB_PATH) -> None:
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             game_id TEXT NOT NULL,
             nome TEXT NOT NULL,
-            tipo_arma TEXT NOT NULL,
+            tipo_arma_en TEXT NOT NULL,
+            tipo_arma_pt TEXT NOT NULL,
             wild_card INTEGER NOT NULL DEFAULT 0,
             trait_id INTEGER,
             FOREIGN KEY (game_id) REFERENCES game(id),
@@ -51,7 +52,8 @@ def init_db(db_name: str = DB_PATH) -> None:
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             party_member_id INTEGER NOT NULL,
             nome TEXT NOT NULL,
-            arcana TEXT,
+            arcana_en TEXT,
+            arcana_pt TEXT,
             estagio INTEGER DEFAULT 1,
             trait_id INTEGER,
             FOREIGN KEY (party_member_id) REFERENCES party_member(id),
@@ -83,7 +85,8 @@ def init_db(db_name: str = DB_PATH) -> None:
         CREATE TABLE IF NOT EXISTS equipamento (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             game_id TEXT NOT NULL,
-            categoria TEXT NOT NULL, -- 'weapon', 'ranged', 'armor', 'shoes', 'accessory'
+            categoria_en TEXT NOT NULL, -- 'weapon', 'ranged', 'armor', 'shoes', 'accessory'
+            categoria_pt TEXT NOT NULL, -- 'arma', 'longo alcance', 'armadura', 'sapatos', 'acessório'
             nome_en TEXT NOT NULL,
             nome_pt TEXT NOT NULL,
             atributos_en TEXT,

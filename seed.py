@@ -47,7 +47,8 @@ def obter_ou_criar_equipamento(game_id: str, dados_equip: dict) -> int:
 
     equip_id = Equipamento.criar(
         game_id=game_id,
-        categoria=dados_equip["categoria"],
+        categoria_en=dados_equip["categoria_en"],
+        categoria_pt=dados_equip["categoria_pt"],
         nome_en=dados_equip["nome_en"],
         nome_pt=dados_equip["nome_pt"],
         atributos_en=dados_equip.get("atributos_en"),
@@ -93,7 +94,8 @@ def popular_jogo(game_id: str, titulo: str, elenco: list[dict]) -> None:
         member_id = PartyMember.criar(
             game_id=game_id,
             nome=membro["nome"],
-            tipo_arma=membro["tipo_arma"],
+            tipo_arma_en=membro["tipo_arma_en"],
+            tipo_arma_pt=membro["tipo_arma_pt"],
             wild_card=membro.get("wild_card", False),
             trait_id=membro_trait_id,
         )
@@ -106,7 +108,8 @@ def popular_jogo(game_id: str, titulo: str, elenco: list[dict]) -> None:
             persona_id = Persona.criar(
                 party_member_id=member_id,
                 nome=persona_data.get("nome") or persona_data["nome_en"],
-                arcana=persona_data.get("arcana") or persona_data.get("arcana_en"),
+                arcana_en=persona_data.get("arcana_en"),
+                arcana_pt=persona_data.get("arcana_pt"),
                 estagio=persona_data.get("estagio", 1),
                 trait_id=persona_trait_id,
             )
@@ -135,7 +138,8 @@ def popular_jogo(game_id: str, titulo: str, elenco: list[dict]) -> None:
 DADOS_P3R = [
     {
         "nome": "Makoto Yuki",
-        "tipo_arma": "Sword",
+        "tipo_arma_en": "Sword",
+        "tipo_arma_pt": "Espada",
         "wild_card": True,
         "trait": {
             "nome_en": "Weakness Amp",
@@ -151,7 +155,8 @@ DADOS_P3R = [
                 "nota_en": "Magic Builds",
                 "nota_pt": "Builds Mágicas",
                 "item": {
-                    "categoria": "weapon",
+                    "categoria_en": "weapon",
+                    "categoria_pt": "arma",
                     "nome_en": "Lucifer's Blade",
                     "nome_pt": "Lâmina de Lúcifer",
                     "atributos_en": "ATK 425 / HIT 95 / +Magic Ability + All Stats +7",
@@ -164,7 +169,8 @@ DADOS_P3R = [
                 "nota_en": "Physical Builds",
                 "nota_pt": "Builds Físicas",
                 "item": {
-                    "categoria": "weapon",
+                    "categoria_en": "weapon",
+                    "categoria_pt": "arma",
                     "nome_en": "Deus Xiphos",
                     "nome_pt": "Deus Xiphos",
                     "atributos_en": "ATK 360 / HIT 99 / +Ignore Resistances + Strength +7",
@@ -177,7 +183,8 @@ DADOS_P3R = [
                 "nota_en": None,
                 "nota_pt": None,
                 "item": {
-                    "categoria": "armor",
+                    "categoria_en": "armor",
+                    "categoria_pt": "armadura",
                     "nome_en": "Armor of Light",
                     "nome_pt": "Armadura de Luz",
                     "atributos_en": "DEF 400 / High magic damage reduction",
@@ -190,7 +197,8 @@ DADOS_P3R = [
                 "nota_en": None,
                 "nota_pt": None,
                 "item": {
-                    "categoria": "shoes",
+                    "categoria_en": "shoes",
+                    "categoria_pt": "sapatos",
                     "nome_en": "Shoes of Light",
                     "nome_pt": "Sapatos de Luz",
                     "atributos_en": "EV 135 / Ali Dance",
@@ -203,20 +211,22 @@ DADOS_P3R = [
     },
     {
         "nome": "Yukari Takeba",
-        "tipo_arma": "Bow",
+        "tipo_arma_en": "Bow",
+        "tipo_arma_pt": "Arco",
         "wild_card": False,
         "trait": {
             "nome_en": "Healing Apex",
             "nome_pt": "Ápice Curativo",
             "descricao_en": "Reduces the SP cost of recovery skills to 25% of their normal SP cost.",
             "descricao_pt": "Reduz o custo de PE de habilidades de cura para 25% de seu custo de PE normal.",
-            "como_obter_en": "Do 6 dorm activities with Yukari during nighttime (3 cooking and 3 watching DVD).",
-            "como_obter_pt": "Realize 6 atividades de dormitório com Yukari durante a noite (3 cozinhando e 3 assistindo DVD).",
+            "como_obter_en": "Do 6 dorm activities with Yukari during nighttime (3 by cooking and 3 by watching DVD).",
+            "como_obter_pt": "Realize 6 atividades de dormitório com Yukari durante a noite (3 ao cozinhar e 3 ao assistir DVD).",
         },
         "personas": [
             {
-                "nome": "Isis (Io)",
-                "arcana": "Lovers",
+                "nome": "Io / Isis",
+                "arcana_en": "Lovers",
+                "arcana_pt": "Enamorados",
                 "estagio": 1,
                 "skills": [
                     {
@@ -339,7 +349,8 @@ DADOS_P3R = [
                 "nota_en": None,
                 "nota_pt": None,
                 "item": {
-                    "categoria": "weapon",
+                    "categoria_en": "weapon",
+                    "categoria_pt": "arma",
                     "nome_en": "Quintessence Bow",
                     "nome_pt": "Arco da Quintessência",
                     "atributos_en": "ATK 400 / HIT 98 / +Auto Concentrate",
@@ -352,7 +363,8 @@ DADOS_P3R = [
                 "nota_en": "Good against physical-oriented enemies.",
                 "nota_pt": "Boa contra inimigos orientados fisicamente.",
                 "item": {
-                    "categoria": "armor",
+                    "categoria_en": "armor",
+                    "categoria_pt": "armadura",
                     "nome_en": "Eternal Plate",
                     "nome_pt": "Placa Eterna",
                     "atributos_en": "DEF 375 / +High physical damage reduction",
@@ -365,7 +377,8 @@ DADOS_P3R = [
                 "nota_en": "Generally good, highest DEF available.",
                 "nota_pt": "Bom no geral, maior DEF disponível.",
                 "item": {
-                    "categoria": "armor",
+                    "categoria_en": "armor",
+                    "categoria_pt": "armadura",
                     "nome_en": "Armor of Light",
                     "nome_pt": "Armadura de Luz",
                     "atributos_en": "DEF 400 / High magic damage reduction",
@@ -378,7 +391,8 @@ DADOS_P3R = [
                 "nota_en": None,
                 "nota_pt": None,
                 "item": {
-                    "categoria": "shoes",
+                    "categoria_en": "shoes",
+                    "categoria_pt": "sapatos",
                     "nome_en": "Shoes of Light",
                     "nome_pt": "Sapatos de Luz",
                     "atributos_en": "EV 135 / Ali Dance",
@@ -391,7 +405,8 @@ DADOS_P3R = [
     },
     {
         "nome": "Junpei Iori",
-        "tipo_arma": "Greatsword",
+        "tipo_arma_en": "Greatsword",
+        "tipo_arma_pt": "Espadão",
         "wild_card": False,
         "trait": {
             "nome_en": "Critical Amp",
@@ -403,8 +418,9 @@ DADOS_P3R = [
         },
         "personas": [
             {
-                "nome": "Trismegistus (Hermes)",
-                "arcana": "Magician",
+                "nome": "Hermes / Trismegistus",
+                "arcana_en": "Magician",
+                "arcana_pt": "Mago",
                 "estagio": 1,
                 "skills": [
                     {
@@ -431,13 +447,15 @@ DADOS_P3R = [
 DADOS_P4G = [
     {
         "nome": "Chie Satonaka",
-        "tipo_arma": "Greaves",
+        "tipo_arma_en": "Greaves",
+        "tipo_arma_pt": "Grevas",
         "wild_card": False,
         "trait": None,
         "personas": [
             {
-                "nome": "Haraedo-no-Okami (Tomoe)",
-                "arcana": "Chariot",
+                "nome": "Tomoe / Suzuka Gongen / Haraedo-no-Okami",
+                "arcana_en": "Chariot",
+                "arcana_pt": "Carruagem",
                 "estagio": 1,
                 "skills": [
                     {
@@ -462,7 +480,8 @@ DADOS_P4G = [
                 "nota_en": None,
                 "nota_pt": None,
                 "item": {
-                    "categoria": "weapon",
+                    "categoria_en": "weapon",
+                    "categoria_pt": "arma",
                     "nome_en": "Moses Sandals",
                     "nome_pt": "Sandálias de Moisés",
                     "atributos_en": "ATK 402 / HIT 95 / Critical Rate Up (High)",
@@ -478,7 +497,8 @@ DADOS_P4G = [
 DADOS_P5R = [
     {
         "nome": "Ren Amamiya",
-        "tipo_arma": "Knife",
+        "tipo_arma_en": "Knife",
+        "tipo_arma_pt": "Faca",
         "wild_card": True,
         "trait": None,
         "personas": [],
@@ -486,13 +506,15 @@ DADOS_P5R = [
     },
     {
         "nome": "Ryuji Sakamoto",
-        "tipo_arma": "Bludgeon",
+        "tipo_arma_en": "Bludgeon",
+        "tipo_arma_pt": "Clava",
         "wild_card": False,
         "trait": None,
         "personas": [
             {
                 "nome": "William (Captain Kidd)",
-                "arcana": "Chariot",
+                "arcana_en": "Chariot",
+                "arcana_pt": "Carruagem",
                 "estagio": 1,
                 "trait": {
                     "nome_en": "Raging Temper",
@@ -523,7 +545,8 @@ DADOS_P5R = [
                 "nota_en": None,
                 "nota_pt": None,
                 "item": {
-                    "categoria": "weapon",
+                    "categoria_en": "weapon",
+                    "categoria_pt": "arma",
                     "nome_en": "Imprisoned Mjolnir",
                     "nome_pt": "Mjolnir Aprisionado",
                     "atributos_en": "ATK 324 / ACC 90 / Elec Damage +25%",

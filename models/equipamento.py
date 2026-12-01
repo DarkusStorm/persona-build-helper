@@ -7,7 +7,8 @@ class Equipamento:
     @staticmethod
     def criar(
         game_id: str,
-        categoria: str,
+        categoria_en: str,
+        categoria_pt: str,
         nome_en: str,
         nome_pt: str,
         atributos_en: str | None = None,
@@ -17,14 +18,14 @@ class Equipamento:
     ) -> int | None:
         query = """
             INSERT INTO equipamento (
-                game_id, categoria, nome_en, nome_pt, atributos_en, atributos_pt, como_obter_en, como_obter_pt
+                game_id, categoria_en, categoria_pt, nome_en, nome_pt, atributos_en, atributos_pt, como_obter_en, como_obter_pt
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """
         with Database() as db:
             cursor = db.executar(
                 query,
-                (game_id, categoria, nome_en, nome_pt, atributos_en, atributos_pt, como_obter_en, como_obter_pt),
+                (game_id, categoria_en, categoria_pt, nome_en, nome_pt, atributos_en, atributos_pt, como_obter_en, como_obter_pt),
             )
             return cursor.lastrowid
 
@@ -61,7 +62,7 @@ class Equipamento:
             JOIN party_member_equipamento pme ON e.id = pme.equipamento_id
             WHERE pme.party_member_id = ?
             ORDER BY
-                CASE e.categoria
+                CASE e.categoria_en
                     WHEN 'weapon' THEN 1
                     WHEN 'ranged' THEN 2
                     WHEN 'armor' THEN 3

@@ -4,60 +4,67 @@
 <section class="builds-container">
     {% for build in builds %}
     <article class="member-card">
-        <h3>{{ build.membro.nome }} — <small>{{ build.membro.tipo_arma }}</small></h3>
+        <h3>{{ build.membro.nome }} —
+            {% if build.membro.tipo_arma_en %}
+            <small class="traduzir-db" data-en="{{ build.membro.tipo_arma_en }}"
+                data-pt="{{ build.membro.tipo_arma_pt or build.membro.tipo_arma_pt }}">
+                {{ build.membro.tipo_arma_en }}
+            </small>
+            {% endif %}
+        </h3>
 
         {% if build.personas %}
-            {% for persona in build.personas %}
-            <div class="info-box">
-                <h4>{{ persona.dados.nome }} ({{ persona.dados.arcana }})</h4>
+        {% for persona in build.personas %}
+        <div class="info-box">
+            <h4>{{ persona.dados.nome }} (<span class="traduzir-db" data-en="{{ persona.dados.arcana_en }}"
+                    data-pt="{{ persona.dados.arcana_pt }}">
+                    {{ persona.dados.arcana_en }}
+                </span>)
+            </h4>
 
-                {% if persona.dados.trait_id %}
-                <p>
-                    <strong data-chave="trait_label">Trait</strong>:
-                    <strong class="traduzir-db"
-                            data-en="{{ persona.dados.trait_nome_en }}"
-                            data-pt="{{ persona.dados.trait_nome_pt or persona.dados.trait_nome_en }}">
-                        {{ persona.dados.trait_nome_en }}
-                    </strong>
-                    — <span class="traduzir-db"
-                            data-en="{{ persona.dados.trait_desc_en }}"
-                            data-pt="{{ persona.dados.trait_desc_pt or persona.dados.trait_desc_en }}">
-                        {{ persona.dados.trait_desc_en }}
-                    </span>
-                </p>
-                {% endif %}
-
-                <ul class="text-list">
-                    {% for skill in persona.skills %}
-                    <li>
-                        <strong class="traduzir-db"
-                                data-en="{{ skill.nome_en }}"
-                                data-pt="{{ skill.nome_pt or skill.nome_en }}">
-                            {{ skill.nome_en }}
-                        </strong>
-                        {% if skill.descricao_en %}
-                        — <span class="traduzir-db"
-                                data-en="{{ skill.descricao_en }}"
-                                data-pt="{{ skill.descricao_pt or skill.descricao_en }}">
-                            {{ skill.descricao_en }}
-                        </span>
-                        {% endif %}
-                        {% if skill.como_obter_en %}
-                        (<span class="traduzir-db"
-                               data-en="{{ skill.como_obter_en }}"
-                               data-pt="{{ skill.como_obter_pt or skill.como_obter_en }}">
-                            {{ skill.como_obter_en }}
-                        </span>)
-                        {% endif %}
-                    </li>
-                    {% endfor %}
-                </ul>
-            </div>
-            {% endfor %}
-        {% elif build.membro.wild_card %}
-            <p class="info-box" data-chave="joker_wildcard_desc">
-                Wild Card User: Flexible Persona slots and Traits (both depend on the equipped Persona). Check recommended equipment below.
+            {% if persona.dados.trait_id %}
+            <p>
+                <strong data-chave="trait_label">Trait</strong>:
+                <strong class="traduzir-db" data-en="{{ persona.dados.trait_nome_en }}"
+                    data-pt="{{ persona.dados.trait_nome_pt or persona.dados.trait_nome_en }}">
+                    {{ persona.dados.trait_nome_en }}
+                </strong>
+                — <span class="traduzir-db" data-en="{{ persona.dados.trait_desc_en }}"
+                    data-pt="{{ persona.dados.trait_desc_pt or persona.dados.trait_desc_en }}">
+                    {{ persona.dados.trait_desc_en }}
+                </span>
             </p>
+            {% endif %}
+
+            <ul class="text-list">
+                {% for skill in persona.skills %}
+                <li>
+                    <strong class="traduzir-db" data-en="{{ skill.nome_en }}"
+                        data-pt="{{ skill.nome_pt or skill.nome_en }}">
+                        {{ skill.nome_en }}
+                    </strong>
+                    {% if skill.descricao_en %}
+                    — <span class="traduzir-db" data-en="{{ skill.descricao_en }}"
+                        data-pt="{{ skill.descricao_pt or skill.descricao_en }}">
+                        {{ skill.descricao_en }}
+                    </span>
+                    {% endif %}
+                    {% if skill.como_obter_en %}
+                    (<span class="traduzir-db" data-en="{{ skill.como_obter_en }}"
+                        data-pt="{{ skill.como_obter_pt or skill.como_obter_en }}">
+                        {{ skill.como_obter_en }}
+                    </span>)
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+        {% elif build.membro.wild_card %}
+        <p class="info-box" data-chave="joker_wildcard_desc">
+            Wild Card User: Flexible Persona slots and Traits (both depend on the equipped Persona). Check recommended
+            equipment below.
+        </p>
         {% endif %}
 
         {% if build.equipamentos %}
@@ -67,29 +74,25 @@
                 {% for equip in build.equipamentos %}
                 <li>
                     [{{ equip.categoria }}]
-                    <strong class="traduzir-db"
-                            data-en="{{ equip.nome_en }}"
-                            data-pt="{{ equip.nome_pt or equip.nome_en }}">
+                    <strong class="traduzir-db" data-en="{{ equip.nome_en }}"
+                        data-pt="{{ equip.nome_pt or equip.nome_en }}">
                         {{ equip.nome_en }}
                     </strong>
                     {% if equip.atributos_en %}
-                    — <span class="traduzir-db"
-                            data-en="{{ equip.atributos_en }}"
-                            data-pt="{{ equip.atributos_pt or equip.atributos_en }}">
+                    — <span class="traduzir-db" data-en="{{ equip.atributos_en }}"
+                        data-pt="{{ equip.atributos_pt or equip.atributos_en }}">
                         {{ equip.atributos_en }}
                     </span>
                     {% endif %}
                     {% if equip.como_obter_en %}
-                    — <span class="traduzir-db"
-                            data-en="{{ equip.como_obter_en }}"
-                            data-pt="{{ equip.como_obter_pt or equip.como_obter_en }}">
+                    — <span class="traduzir-db" data-en="{{ equip.como_obter_en }}"
+                        data-pt="{{ equip.como_obter_pt or equip.como_obter_en }}">
                         {{ equip.como_obter_en }}
                     </span>
                     {% endif %}
                     {% if equip.nota_en %}
-                    — <em class="traduzir-db"
-                          data-en="{{ equip.nota_en }}"
-                          data-pt="{{ equip.nota_pt or equip.nota_en }}">
+                    — <em class="traduzir-db" data-en="{{ equip.nota_en }}"
+                        data-pt="{{ equip.nota_pt or equip.nota_en }}">
                         {{ equip.nota_en }}
                     </em>
                     {% endif %}
