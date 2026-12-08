@@ -4,15 +4,17 @@
 {% set slug = nome_base | lower | trim | replace(' ', '_') %}
 {% set caminho_img = 'img/elements/' ~ jogo ~ '/' ~ slug ~ '.' ~ ext %}
 
-<span class="elem-badge elem-{{ slug }}" title="{{ nome_base }}">
-    <img class="elem-icon"
+{% if apenas_icone %}
+    <img class="affinity-icon"
          src="{{ url_for('static', filename=caminho_img) }}"
          alt="{{ nome_base }}"
-         onerror="this.style.display='none'; if (this.nextElementSibling && this.nextElementSibling.classList.contains('elem-fallback')) { this.nextElementSibling.style.display='inline'; }">
-    {% if apenas_icone %}
-        <span class="elem-fallback" style="display: none;">{{ nome_base[:3] | upper }}</span>
-    {% else %}
-        <span data-chave="elem_{{ slug }}">{{ nome_base }}</span>
-    {% endif %}
-</span>
+         title="{{ nome_base }}">
+{% else %}
+    {# Lista de skills: ícone + nome do elemento #}
+    <span class="elem-badge elem-{{ slug }}">
+        <img class="elem-icon"
+             src="{{ url_for('static', filename=caminho_img) }}"
+             alt="{{ nome_base }}">
+    </span>
+{% endif %}
 {% endmacro %}
