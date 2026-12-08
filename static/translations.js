@@ -33,6 +33,7 @@ const textosEstaticos = {
         elem_almighty: "Almighty",
         elem_recovery: "Recovery",
         elem_support: "Support",
+        elem_ailment: "Ailment",
         elem_passive: "Passive"
     },
     "pt-br": {
@@ -69,6 +70,7 @@ const textosEstaticos = {
         elem_almighty: "Onipotente",
         elem_recovery: "Recuperação",
         elem_support: "Suporte",
+        elem_ailment: "Aflição",
         elem_passive: "Passiva"
     }
 };
