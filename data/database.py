@@ -51,7 +51,8 @@ def init_db(db_name: str = DB_PATH) -> None:
         CREATE TABLE IF NOT EXISTS persona (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             party_member_id INTEGER NOT NULL,
-            nome TEXT NOT NULL,
+            nome_en TEXT NOT NULL,
+            nome_pt TEXT NOT NULL,
             arcana_en TEXT,
             arcana_pt TEXT,
             estagio INTEGER DEFAULT 1,
