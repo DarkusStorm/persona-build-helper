@@ -7,18 +7,19 @@ class Persona:
     @staticmethod
     def criar(
         party_member_id: int,
-        nome: str,
+        nome_en: str,
+        nome_pt: str,
         arcana_en: str,
         arcana_pt: str,
         estagio: int = 1,
         trait_id: int | None = None
     ) -> int | None:
         query = """
-            INSERT INTO persona (party_member_id, nome, arcana_en, arcana_pt, estagio, trait_id)
-            VALUES (?, ?, ?, ?, ?, ?)
+            INSERT INTO persona (party_member_id, nome_en, nome_pt, arcana_en, arcana_pt, estagio, trait_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
         """
         with Database() as db:
-            cursor = db.executar(query, (party_member_id, nome, arcana_en, arcana_pt, estagio, trait_id))
+            cursor = db.executar(query, (party_member_id, nome_en, nome_pt, arcana_en, arcana_pt, estagio, trait_id))
             return cursor.lastrowid
 
     @staticmethod
