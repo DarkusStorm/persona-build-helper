@@ -1,7 +1,7 @@
 import pytest
 
 from app import app
-from data.database import Database, init_db
+from models.database import Database, init_db
 
 
 @pytest.fixture

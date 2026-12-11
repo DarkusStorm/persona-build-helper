@@ -1,6 +1,6 @@
 import sqlite3
 
-from data.database import Database
+from models.database import Database
 
 
 class Game:

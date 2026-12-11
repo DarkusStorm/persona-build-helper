@@ -1,7 +1,7 @@
 import sqlite3
 from typing import Any
 
-from data.database import Database
+from models.database import Database
 from models.equipamento import Equipamento
 
 

@@ -1,6 +1,5 @@
 import os
 
-from data.database import DB_PATH, Database, init_db
 from models import (
     Equipamento,
     Game,
@@ -10,6 +9,7 @@ from models import (
     Skill,
     Trait,
 )
+from models.database import DB_PATH, Database, init_db
 
 
 def resetar_banco() -> None:
@@ -601,7 +601,7 @@ DADOS_P3R = [
                     "categoria_en": "acessory",
                     "categoria_pt": "acessório",
                     "nome_en": "Slash Bracers",
-                    "nome_pt": "Braçadeiras de Corte",
+                    "nome_pt": "Braçadais de Corte",
                     "atributos_en": "+Slash Boost",
                     "atributos_pt": "+Reforçar Corte",
                     "como_obter_en": "Mayoido Antiques (AS Generic Material)",
@@ -618,8 +618,8 @@ DADOS_P3R = [
         "trait": {
             "nome_en": "Buff Amp",
             "nome_pt": "Ampliar Bônus",
-            "descricao_en": "Greatly increases the effects of buffs on self (by 30%).",
-            "descricao_pt": "Aumenta muito os efeitos de bônus em si mesmo (em 30%).",
+            "descricao_en": "Greatly increases (+30%) the effects of buffs on self.",
+            "descricao_pt": "Aumenta muito (+30%) os efeitos de bônus em si mesmo.",
             "como_obter_en": "Do 6 dorm activities with Akihiko during nighttime (3 cooking and 3 watching DVD).",
             "como_obter_pt": "Realize 6 atividades de dormitório com Akihiko durante a noite (3 cozinhando e 3 assistindo DVD)."
         },
@@ -748,8 +748,8 @@ DADOS_P3R = [
         ],
         "equipamentos": [
             {
-                "nota_en": "Having Auto-kajas buffs on one of the protagonist's Personas makes Double Ziggurat better than Evil Gloves for damage.",
-                "nota_pt": "Ter bônus de Auto-kaja em um dos Personas do protagonista torna Zigurat Duplo melhor do que Luvas Malignas para dano.",
+                "nota_en": "Having Auto-makajas buffs on one of the protagonist's Personas makes Double Ziggurat better than Evil Gloves for damage.",
+                "nota_pt": "Ter bônus de Auto-makaja em um dos Personas do protagonista torna Zigurat Duplo melhor do que Luvas Malignas para dano.",
                 "item": {
                     "categoria_en": "weapon",
                     "categoria_pt": "arma",
@@ -791,12 +791,12 @@ DADOS_P3R = [
             },
             {
                 "nota_en": "Having Evade Ice makes it more valuable to use Strike Bracers rather than Frozen Stone in most situations.",
-                "nota_pt": "Possuir Evadir Gelo torna mais valioso usar Braçadeiras Contundentes ao invés de Pedra Congelada na maioria das situações.",
+                "nota_pt": "Possuir Evadir Gelo torna mais valioso usar Braçais de Contusão ao invés de Pedra Congelada na maioria das situações.",
                 "item": {
                     "categoria_en": "accessory",
                     "categoria_pt": "acessório",
                     "nome_en": "Strike Bracers",
-                    "nome_pt": "Braçadeiras Contundentes",
+                    "nome_pt": "Braçais de Contusão",
                     "atributos_en": "+Strike Boost",
                     "atributos_pt": "+Reforçar Contusão",
                     "como_obter_en": "Mayoido Antiques (AS Generic Material)",
@@ -915,7 +915,7 @@ DADOS_P5R = [
                     "nome_en": "Imprisoned Mjolnir",
                     "nome_pt": "Mjolnir Aprisionado",
                     "atributos_en": "ATK 324 / ACC 90 / Elec Damage +25%",
-                    "atributos_pt": "ATK 324 / ACC 90 / Dano Elétrico +25%",
+                    "atributos_pt": "ATK 324 / ACC 90 / Dano de Raio +25%",
                     "como_obter_en": "Electric Chair: Thor (Fusion Alarm)",
                     "como_obter_pt": "Cadeira Elétrica: Thor (Alarme de Fusão)",
                 },
