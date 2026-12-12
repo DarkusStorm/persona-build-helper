@@ -153,8 +153,8 @@ DADOS_P3R = [
         "personas": [],
         "equipamentos": [
             {
-                "nota_en": "Magic Builds",
-                "nota_pt": "Builds Mágicas",
+                "nota_en": "Magic Builds.",
+                "nota_pt": "Builds Mágicas.",
                 "item": {
                     "categoria_en": "weapon",
                     "categoria_pt": "arma",
@@ -162,13 +162,13 @@ DADOS_P3R = [
                     "nome_pt": "Lâmina de Lúcifer",
                     "atributos_en": "ATK 425 / HIT 95 / All stats +7/+Magic Ability",
                     "atributos_pt": "ATK 425 / HIT 95 / Todos os atributos +7/+Habilidade Mágica",
-                    "como_obter_en": "Mayoido Antiques (Dead Moon's Husk + Lucifer)",
-                    "como_obter_pt": "Antiquário Mayoido (Carcaça de Lua Morta + Lúcifer)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Fallen Angel's Wing (Lucifer) + 10 Gold Quartz & 10 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Asa de Anjo Caído (Lúcifer) + 10 Quartzo Dourado & 10 Rubi.",
+                },
             },
             {
-                "nota_en": "Physical Builds",
-                "nota_pt": "Builds Físicas",
+                "nota_en": "Physical Builds.",
+                "nota_pt": "Builds Físicas.",
                 "item": {
                     "categoria_en": "weapon",
                     "categoria_pt": "arma",
@@ -176,9 +176,9 @@ DADOS_P3R = [
                     "nome_pt": "Deus Xiphos",
                     "atributos_en": "ATK 360 / HIT 99 / Strength+7/+Ignore enemy resistances",
                     "atributos_pt": "ATK 360 / HIT 99 / Força +7/+Ignora resistências ",
-                    "como_obter_en": "Mayoido Antiques (Nihil Black Model + Michael)",
-                    "como_obter_pt": "Antiquário Mayoido (Modelo Preto Nihil + Miguel)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Nihil Black Model + Archangel Wings (Michael) + 5 Gold Quartz & 3 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Modelo Preto Nihil + Asas de Arcanjo (Miguel) + 5 Quartzo Dourado & 3 Rubi.",
+                },
             },
             {
                 "nota_en": None,
@@ -190,9 +190,9 @@ DADOS_P3R = [
                     "nome_pt": "Armadura da Luz",
                     "atributos_en": "DEF 400 / +Reduce magic dmg (high)",
                     "atributos_pt": "DEF 400 / +Reduz dano mágico (G)",
-                    "como_obter_en": "Mayoido Antiques (Dead Moon's Husk + Messiah)",
-                    "como_obter_pt": "Antiquário Mayoido (Carcaça de Lua Morta + Messias)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Augita do Salvador (Messias) + 10 Diamante & 5 Rubi.",
+                },
             },
             {
                 "nota_en": None,
@@ -204,11 +204,11 @@ DADOS_P3R = [
                     "nome_pt": "Sapato da Luz",
                     "atributos_en": "EV 135 / +Ali Dance",
                     "atributos_pt": "EV 135 / +Dança de Ali",
-                    "como_obter_en": "Mayoido Antiques (Dead Moon's Husk + Messiah)",
-                    "como_obter_pt": "Antiquário Mayoido (Carcaça de Lua Morta + Messias)"
-                }
-            }
-        ]
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Augita do Salvador (Messias) + 10 Diamante & 5 Rubi.",
+                },
+            },
+        ],
     },
     {
         "nome": "Yukari Takeba",
@@ -219,7 +219,7 @@ DADOS_P3R = [
             "nome_en": "Healing Apex",
             "nome_pt": "Ápice Curativo",
             "descricao_en": "Reduces the SP cost of recovery skills to 25% of their normal SP cost.",
-            "descricao_pt": "Reduz o custo de PE de habilidades de cura para 25% de seu custo de PE normal.",
+            "descricao_pt": "Habilidades de recuperação custam apenas 25% dos PE.",
             "como_obter_en": "Do 6 dorm activities with Yukari during nighttime (3 cooking and 3 watching DVD).",
             "como_obter_pt": "Realize 6 atividades de dormitório com Yukari durante a noite (3 cozinhando e 3 assistindo DVD).",
         },
@@ -243,7 +243,7 @@ DADOS_P3R = [
                             "custo_pt": "12 PE",
                             "elemento_en": "Wind",
                             "elemento_pt": "Vento",
-                        }
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 66",
@@ -256,8 +256,8 @@ DADOS_P3R = [
                             "custo_en": "24 SP",
                             "custo_pt": "24 PE",
                             "elemento_en": "Wind",
-                            "elemento_pt": "Vento"
-                        }
+                            "elemento_pt": "Vento",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 70",
@@ -270,8 +270,8 @@ DADOS_P3R = [
                             "custo_en": "40 SP",
                             "custo_pt": "40 PE",
                             "elemento_en": "Recovery",
-                            "elemento_pt": "Recuperação"
-                        }
+                            "elemento_pt": "Recuperação",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 56",
@@ -284,8 +284,8 @@ DADOS_P3R = [
                             "custo_en": "35 SP",
                             "custo_pt": "35 PE",
                             "elemento_en": "Recovery",
-                            "elemento_pt": "Recuperação"
-                        }
+                            "elemento_pt": "Recuperação",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 62",
@@ -298,8 +298,8 @@ DADOS_P3R = [
                             "custo_en": "25 SP",
                             "custo_pt": "25 PE",
                             "elemento_en": "Recovery",
-                            "elemento_pt": "Recuperação"
-                        }
+                            "elemento_pt": "Recuperação",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 59",
@@ -312,8 +312,8 @@ DADOS_P3R = [
                             "custo_en": "24 SP",
                             "custo_pt": "24 PE",
                             "elemento_en": "Support",
-                            "elemento_pt": "Suporte"
-                        }
+                            "elemento_pt": "Suporte",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 30",
@@ -322,12 +322,12 @@ DADOS_P3R = [
                             "nome_en": "Wind Break",
                             "nome_pt": "Ruptura de Vento",
                             "descricao_en": "Negate Wind resistance of all foes for 3 turns.",
-                            "descricao_pt": "Nega resistência a Vento de todos os inimigos por 3 turnos.",
+                            "descricao_pt": "Nega a resistência a Vento de todos os inimigos por 3 turnos.",
                             "custo_en": "12 SP",
                             "custo_pt": "12 PE",
                             "elemento_en": "Support",
-                            "elemento_pt": "Suporte"
-                        }
+                            "elemento_pt": "Suporte",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 74",
@@ -340,10 +340,10 @@ DADOS_P3R = [
                             "custo_en": None,
                             "custo_pt": None,
                             "elemento_en": "Passive",
-                            "elemento_pt": "Passiva"
-                        }
-                    }
-                ]
+                            "elemento_pt": "Passiva",
+                        },
+                    },
+                ],
             }
         ],
         "equipamentos": [
@@ -357,9 +357,9 @@ DADOS_P3R = [
                     "nome_pt": "Arco Quintessencial",
                     "atributos_en": "ATK 400 / HIT 98 / +Auto Concentrate",
                     "atributos_pt": "ATK 400 / HIT 98 / +Auto Concentração",
-                    "como_obter_en": "Mayoido Antiques (Nihil Black Model + Chi You)",
-                    "como_obter_pt": "Antiquário Mayoido (Modelo Preto Nihil + Chi You)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Nihil Black Model + Bull Warrior Horns (Chi You) + 5 Gold Quartz & 3 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Modelo Preto Nihil + Chifres do Touro Bélico (Chi You) + 5 Quartzo Dourado & 3 Rubi.",
+                },
             },
             {
                 "nota_en": "Good against physical-oriented enemies.",
@@ -370,10 +370,10 @@ DADOS_P3R = [
                     "nome_en": "Eternal Plate",
                     "nome_pt": "Placa Eterna",
                     "atributos_en": "DEF 375 / +Reduce phys dmg (high)",
-                    "atributos_pt": "DEF 375 / +Alta redução de dano físico",
-                    "como_obter_en": "Mayoido Antiques (Nihil Black Model + Susano-o)",
-                    "como_obter_pt": "Antiquário Mayoido (Modelo Preto Nihil + Susano-o)"
-                }
+                    "atributos_pt": "DEF 375 / +Reduz dano físico (G)",
+                    "como_obter_en": "Mayoido Antiques: Nihil Black Model + Susano-o's Cloth (Susano-o) + 10 Garnet & 5 Opal.",
+                    "como_obter_pt": "Antiquário Mayoido: Modelo Preto Nihil + Tecido de Susano-o (Susano-o) + 10 Granda & 5 Opala.",
+                },
             },
             {
                 "nota_en": "Generally good, highest DEF available.",
@@ -383,11 +383,11 @@ DADOS_P3R = [
                     "categoria_pt": "armadura",
                     "nome_en": "Armor of Light",
                     "nome_pt": "Armadura da Luz",
-                    "atributos_en": "DEF 400 / +High magic damage reduction",
+                    "atributos_en": "DEF 400 / +Reduce magic dmg (high)",
                     "atributos_pt": "DEF 400 / +Reduz dano mágico (G)",
-                    "como_obter_en": "Mayoido Antiques (Dead Moon's Husk + Messiah)",
-                    "como_obter_pt": "Antiquário Mayoido (Carcaça de Lua Morta + Messias)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Augita do Salvador (Messias) + 10 Diamante & 5 Rubi.",
+                },
             },
             {
                 "nota_en": None,
@@ -399,9 +399,9 @@ DADOS_P3R = [
                     "nome_pt": "Sapato da Luz",
                     "atributos_en": "EV 135 / +Ali Dance",
                     "atributos_pt": "EV 135 / +Dança de Ali",
-                    "como_obter_en": "Mayoido Antiques (Dead Moon's Husk + Messiah)",
-                    "como_obter_pt": "Antiquário Mayoido (Carcaça de Lua Morta + Messias)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                    "como_obter_pt": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                },
             },
             {
                 "nota_en": None,
@@ -410,14 +410,14 @@ DADOS_P3R = [
                     "categoria_en": "acessory",
                     "categoria_pt": "acessório",
                     "nome_en": "Lightning Gloves",
-                    "nome_pt": "Luvas Relâmpago",
+                    "nome_pt": "Luvas de Raio",
                     "atributos_en": "+Null Elec",
                     "atributos_pt": "+Anular Raio",
-                    "como_obter_en": "Mayoido Antiques (Nihil White Model + Thor)",
-                    "como_obter_pt": "Antiquário Mayoido (Modelo Branco Nihil + Thor)"
-                }
-            }
-        ]
+                    "como_obter_en": "Mayoido Antiques: Nihil White Model + Thunder Whetstone (Thor) + 5 Opal & 2 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Modelo Branco Nihil + Amolador do Trovão (Thor) + 5 Opala & 2 Rubi.",
+                },
+            },
+        ],
     },
     {
         "nome": "Junpei Iori",
@@ -428,9 +428,9 @@ DADOS_P3R = [
             "nome_en": "Critical Amp",
             "nome_pt": "Ampliar Crítico",
             "descricao_en": "Greatly raises critical rate (+10%) and greatly increases critical hit strength (+40%).",
-            "descricao_pt": "Aumenta muito a chance de crítico (+10%) e a força do acerto crítico (+40%).",
+            "descricao_pt": "Aumenta muito a taxa de crítico (+10%) e a força do acerto crítico (+40%).",
             "como_obter_en": "Do 6 dorm activities with Junpei during nighttime (3 gardening and 3 reading).",
-            "como_obter_pt": "Faça 6 atividades de dormitório com Junpei durante a noite (3 de jardinagem e 3 lendo)."
+            "como_obter_pt": "Faça 6 atividades de dormitório com Junpei durante a noite (3 de jardinagem e 3 lendo).",
         },
         "personas": [
             {
@@ -451,8 +451,8 @@ DADOS_P3R = [
                             "custo_en": "20% HP",
                             "custo_pt": "20% PV",
                             "elemento_en": "Slash",
-                            "elemento_pt": "Cortante"
-                        }
+                            "elemento_pt": "Cortante",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 75",
@@ -465,8 +465,8 @@ DADOS_P3R = [
                             "custo_en": "22% HP",
                             "custo_pt": "22% PV",
                             "elemento_en": "Slash",
-                            "elemento_pt": "Cortante"
-                        }
+                            "elemento_pt": "Cortante",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 60",
@@ -474,9 +474,9 @@ DADOS_P3R = [
                         "skill": {
                             "nome_en": "Vile Assault",
                             "nome_pt": "Assalto Perverso",
-                            "descricao_en": "Deals heavy Pierce damage to 1 foe. More damage to downed foe.",
-                            "descricao_pt": "Causa dano Perfurante pesado a 1 inimigo. Causa mais dano a inimigos caídos."
-                        }
+                            "descricao_en": "Deals heavy Pierce damage to 1 foe. More damage (+50%) to downed foe.",
+                            "descricao_pt": "Causa dano Perfurante pesado a 1 inimigo. Causa mais dano (+50%) a inimigos caídos.",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 64",
@@ -489,8 +489,8 @@ DADOS_P3R = [
                             "custo_en": "12 SP",
                             "custo_pt": "12 PE",
                             "elemento_en": "Fire",
-                            "elemento_pt": "Fogo"
-                        }
+                            "elemento_pt": "Fogo",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 51",
@@ -498,13 +498,13 @@ DADOS_P3R = [
                         "skill": {
                             "nome_en": "Marakukaja",
                             "nome_pt": "Marakukaja",
-                            "descricao_en": "Increases party's Defense for 3 turns.",
-                            "descricao_pt": "Aumenta a defesa do grupo por 3 turnos.",
+                            "descricao_en": "Increases party's Defense (+40%) for 3 turns.",
+                            "descricao_pt": "Aumenta a defesa do grupo (+40%) por 3 turnos.",
                             "custo_en": "24 SP",
                             "custo_pt": "24 PE",
                             "elemento_en": "Support",
-                            "elemento_pt": "Suporte"
-                        }
+                            "elemento_pt": "Suporte",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 57",
@@ -517,8 +517,8 @@ DADOS_P3R = [
                             "custo_en": None,
                             "custo_pt": None,
                             "elemento_en": "Passive",
-                            "elemento_pt": "Passiva"
-                        }
+                            "elemento_pt": "Passiva",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 44",
@@ -531,8 +531,8 @@ DADOS_P3R = [
                             "custo_en": None,
                             "custo_pt": None,
                             "elemento_en": "Passive",
-                            "elemento_pt": "Passiva"
-                        }
+                            "elemento_pt": "Passiva",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 67",
@@ -545,10 +545,10 @@ DADOS_P3R = [
                             "custo_en": None,
                             "custo_pt": None,
                             "elemento_en": "Passive",
-                            "elemento_pt": "Passiva"
-                        }
-                    }
-                ]
+                            "elemento_pt": "Passiva",
+                        },
+                    },
+                ],
             }
         ],
         "equipamentos": [
@@ -562,9 +562,9 @@ DADOS_P3R = [
                     "nome_pt": "Katana de Masakado",
                     "atributos_en": "ATK 440 / HIT 92 / All stats+5/+Apt Pupil",
                     "atributos_pt": "ATK 440 / HIT 92 / Todos os atributos+5/+Aprendiz Hábil",
-                    "como_obter_en": "Mayoido Antiques (Dead Moon's Husk + Masakado)",
-                    "como_obter_pt": "Antiquário Mayoido (Carcaça de Lua Morta + Masakado)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Emperor's Sake Cup (Masakado) + 5 Ruby & 5 Gold Quartz.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Copo do Imperador (Masakado) + 5 Rubi & 5 Quartzo Dourado.",
+                },
             },
             {
                 "nota_en": None,
@@ -576,9 +576,9 @@ DADOS_P3R = [
                     "nome_pt": "Armadura da Luz",
                     "atributos_en": "DEF 400 / +Reduce magic dmg (high)",
                     "atributos_pt": "DEF 400 / +Reduz dano mágico (G)",
-                    "como_obter_en": "Mayoido Antiques (Dead Moon's Husk + Messiah)",
-                    "como_obter_pt": "Antiquário Mayoido (Carcaça de Lua Morta + Messias)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                    "como_obter_pt": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                },
             },
             {
                 "nota_en": "Damage-oriented, as THE MAN is!",
@@ -587,12 +587,12 @@ DADOS_P3R = [
                     "categoria_en": "shoes",
                     "categoria_pt": "sapatos",
                     "nome_en": "Dragon Boots",
-                    "nome_pt": "Botas de Dragão",
-                    "atributos_en": "EV 108 / +Auto Tarukabellion",
-                    "atributos_pt": "EV 108 / +Auto Tarukabelião",
-                    "como_obter_en": "Mayoido Antiques (Prime Nihil Cloth)",
-                    "como_obter_pt": "Antiquário Mayoido (Tecido Nihil Superior)"
-                }
+                    "nome_pt": "Bota de Dragão",
+                    "atributos_en": "EV 108 / +Auto Tarukabellion (Auto Tarukaja + Auto Rebellion)",
+                    "atributos_pt": "EV 108 / +Auto Insurreição (Auto Tarukaja + Auto Rebelião)",
+                    "como_obter_en": "Mayoido Antiques: Prime Nihil Cloth + 3 Emerald & 1 Gold Quartz.",
+                    "como_obter_pt": "Antiquário Mayoido Tecido Nihil Superior + 3 Esmeralda & 1 Quartzo Dourado.",
+                },
             },
             {
                 "nota_en": None,
@@ -604,11 +604,11 @@ DADOS_P3R = [
                     "nome_pt": "Braçadais de Corte",
                     "atributos_en": "+Slash Boost",
                     "atributos_pt": "+Reforçar Corte",
-                    "como_obter_en": "Mayoido Antiques (AS Generic Material)",
-                    "como_obter_pt": "Antiquário Mayoido (Material Genérico AS)"
-                }
-            }
-        ]
+                    "como_obter_en": "Mayoido Antiques: AS Generic Material + 5 Black Quartz.",
+                    "como_obter_pt": "Antiquário Mayoido: Material Genérico AS + 5 Quartzo Negro.",
+                },
+            },
+        ],
     },
     {
         "nome": "Akihiko Sanada",
@@ -619,9 +619,9 @@ DADOS_P3R = [
             "nome_en": "Buff Amp",
             "nome_pt": "Ampliar Bônus",
             "descricao_en": "Greatly increases (+30%) the effects of buffs on self.",
-            "descricao_pt": "Aumenta muito (+30%) os efeitos de bônus em si mesmo.",
+            "descricao_pt": "Aumenta muito (+30%) os efeitos dos próprios acréscimos.",
             "como_obter_en": "Do 6 dorm activities with Akihiko during nighttime (3 cooking and 3 watching DVD).",
-            "como_obter_pt": "Realize 6 atividades de dormitório com Akihiko durante a noite (3 cozinhando e 3 assistindo DVD)."
+            "como_obter_pt": "Realize 6 atividades de dormitório com Akihiko durante a noite (3 cozinhando e 3 assistindo DVD).",
         },
         "personas": [
             {
@@ -642,8 +642,8 @@ DADOS_P3R = [
                             "custo_en": "25% HP",
                             "custo_pt": "25% PV",
                             "elemento_en": "Strike",
-                            "elemento_pt": "Contundente"
-                        }
+                            "elemento_pt": "Contundente",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 54",
@@ -651,13 +651,13 @@ DADOS_P3R = [
                         "skill": {
                             "nome_en": "Ziodyne",
                             "nome_pt": "Ziodyne",
-                            "descricao_en": "Deals heavy Elec damage to 1 foe. Low chance of inflicting Shock.",
-                            "descricao_pt": "Causa dano de Raio pesado a 1 inimigo. Baixa chance de infligir Choque.",
+                            "descricao_en": "Deals heavy Elec damage to 1 foe. Low chance (15%) of inflicting Shock.",
+                            "descricao_pt": "Causa dano de Raio pesado a 1 inimigo. Baixa chance (+15%) de infligir Choque.",
                             "custo_en": "14 SP",
                             "custo_pt": "14 PE",
                             "elemento_en": "Elec",
-                            "elemento_pt": "Raio"
-                        }
+                            "elemento_pt": "Raio",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 67",
@@ -665,13 +665,13 @@ DADOS_P3R = [
                         "skill": {
                             "nome_en": "Maziodyne",
                             "nome_pt": "Maziodyne",
-                            "descricao_en": "Deals heavy Elec damage to all foes. Low chance of inflicting Shock.",
-                            "descricao_pt": "Causa dano de Raio pesado a todos os inimigos. Baixa chance de infligir Choque.",
+                            "descricao_en": "Deals heavy Elec damage to all foes. Low chance (+10%) of inflicting Shock.",
+                            "descricao_pt": "Causa dano de Raio pesado a todos os inimigos. Baixa chance (+10%) de infligir Choque.",
                             "custo_en": "24 SP",
                             "custo_pt": "24 PE",
                             "elemento_en": "Elec",
-                            "elemento_pt": "Raio"
-                        }
+                            "elemento_pt": "Raio",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 50",
@@ -684,8 +684,8 @@ DADOS_P3R = [
                             "custo_en": "24 SP",
                             "custo_pt": "24 PE",
                             "elemento_en": "Support",
-                            "elemento_pt": "Suporte"
-                        }
+                            "elemento_pt": "Suporte",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 46",
@@ -698,8 +698,8 @@ DADOS_P3R = [
                             "custo_en": "24 SP",
                             "custo_pt": "24 PE",
                             "elemento_en": "Support",
-                            "elemento_pt": "Suporte"
-                        }
+                            "elemento_pt": "Suporte",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 32",
@@ -708,12 +708,12 @@ DADOS_P3R = [
                             "nome_en": "Elec Boost",
                             "nome_pt": "Reforçar Raio",
                             "descricao_en": "Automatically strengthen Electric skills by 25%.",
-                            "descricao_pt": "Automaticamente fortalece habilidades de Raio em 25%.",
+                            "descricao_pt": "Fortalece habilidades de Raio automaticamente em 25%.",
                             "custo_en": None,
                             "custo_pt": None,
                             "elemento_en": "Passive",
-                            "elemento_pt": "Passiva"
-                        }
+                            "elemento_pt": "Passiva",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 75",
@@ -722,12 +722,12 @@ DADOS_P3R = [
                             "nome_en": "Elec Amp",
                             "nome_pt": "Ampliar Raio",
                             "descricao_en": "Automatically strengthen Electric skills by 50%. Can stack.",
-                            "descricao_pt": "Automaticamente fortalece habilidades de Raio em 50%. Acumula.",
+                            "descricao_pt": "Fortalece habilidades de Raio automaticamente em 50%. Acumula.",
                             "custo_en": None,
                             "custo_pt": None,
                             "elemento_en": "Passive",
-                            "elemento_pt": "Passiva"
-                        }
+                            "elemento_pt": "Passiva",
+                        },
                     },
                     {
                         "como_obter_en": "Learned at Level 62",
@@ -740,10 +740,10 @@ DADOS_P3R = [
                             "custo_en": None,
                             "custo_pt": None,
                             "elemento_en": "Passive",
-                            "elemento_pt": "Passiva"
-                        }
-                    }
-                ]
+                            "elemento_pt": "Passiva",
+                        },
+                    },
+                ],
             }
         ],
         "equipamentos": [
@@ -758,8 +758,8 @@ DADOS_P3R = [
                     "atributos_en": "ATK 300 / HIT 97 / +Strike Amp",
                     "atributos_pt": "ATK 300 / HIT 97 / +Ampliar Contusão",
                     "como_obter_en": "Mayoido Antiques (Prime Nihil Blade)",
-                    "como_obter_pt": "Antiquário Mayoido (Lâmina Nihil Superior)"
-                }
+                    "como_obter_pt": "Antiquário Mayoido (Lâmina Nihil Superior)",
+                },
             },
             {
                 "nota_en": None,
@@ -771,9 +771,9 @@ DADOS_P3R = [
                     "nome_pt": "Armadura da Luz",
                     "atributos_en": "DEF 400 / +Reduce magic dmg (high)",
                     "atributos_pt": "DEF 400 / +Reduz dano mágico (G)",
-                    "como_obter_en": "Mayoido Antiques (Dead Moon's Husk + Messiah)",
-                    "como_obter_pt": "Antiquário Mayoido (Carcaça de Lua Morta + Messias)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Asa de Anjo Caído (Lúcifer) + 10 Quartzo Dourado & 10 Rubi.",
+                },
             },
             {
                 "nota_en": None,
@@ -785,9 +785,9 @@ DADOS_P3R = [
                     "nome_pt": "Sapato da Luz",
                     "atributos_en": "EV 135 / +Ali Dance",
                     "atributos_pt": "EV 135 / +Dança de Ali",
-                    "como_obter_en": "Mayoido Antiques (Dead Moon's Husk + Messiah)",
-                    "como_obter_pt": "Antiquário Mayoido (Carcaça de Lua Morta + Messias)"
-                }
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Asa de Anjo Caído (Lúcifer) + 10 Quartzo Dourado & 10 Rubi.",
+                },
             },
             {
                 "nota_en": "Having Evade Ice makes it more valuable to use Strike Bracers rather than Frozen Stone in most situations.",
@@ -799,11 +799,220 @@ DADOS_P3R = [
                     "nome_pt": "Braçais de Contusão",
                     "atributos_en": "+Strike Boost",
                     "atributos_pt": "+Reforçar Contusão",
-                    "como_obter_en": "Mayoido Antiques (AS Generic Material)",
-                    "como_obter_pt": "Antiquário Mayoido (Material Genérico AS)"
-                }
+                    "como_obter_en": "Mayoido Antiques: AS Generic Material + 5 Black Quartz.",
+                    "como_obter_pt": "Antiquário Mayoido: Material Genérico AS + 5 Quartzo Negro.",
+                },
+            },
+        ],
+    },
+    {
+        "nome": "Mitsuru Kirijo",
+        "tipo_arma_en": "Rapier",
+        "tipo_arma_pt": "Rapieira",
+        "wild_card": False,
+        "trait": {
+            "nome_en": "Ailment Surge",
+            "nome_pt": "Surto de Aflição",
+            "descricao_en": "Greatly increases critical rate (+15%) on foes with ailments (with Mitsuru in battle).",
+            "descricao_pt": "Muito mais taxa de crít. (15%) em inimigos com aflições (c/ Mitsuru presente).",
+            "como_obter_en": "Do 6 dorm activities with Mitsuru during nighttime (3 brewing coffee and 3 reading).",
+            "como_obter_pt": "Realize 6 atividades de dormitório com Mitsuru durante a noite (3 preparando café e 3 lendo).",
+        },
+        "personas": [
+            {
+                "nome_en": "Penthesilea / Artemisia",
+                "nome_pt": "Pentesileia / Artemísia",
+                "arcana_en": "Empress",
+                "arcana_pt": "Imperatriz",
+                "estagio": 1,
+                "skills": [
+                    {
+                        "como_obter_en": "Learned at Level 73",
+                        "como_obter_pt": "Aprendida no Nível 73",
+                        "skill": {
+                            "nome_en": "Diamond Dust",
+                            "nome_pt": "Pó de Diamante",
+                            "descricao_en": "Deals severe Ice damage to 1 foe. Medium chance (60%) of inflicting Freeze.",
+                            "descricao_pt": "Causa dano de Gelo severo a 1 inimigo. Média chance (60%) de Congelamento.",
+                            "custo_en": "46 SP",
+                            "custo_pt": "46 PE",
+                            "elemento_en": "Ice",
+                            "elemento_pt": "Gelo",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 67",
+                        "como_obter_pt": "Aprendida no Nível 67",
+                        "skill": {
+                            "nome_en": "Mabufudyne",
+                            "nome_pt": "Mabufudyne",
+                            "descricao_en": "Deals heavy Ice damage to all foes. Low chance (10%) of inflicting Freeze.",
+                            "descricao_pt": "Causa dano de Gelo pesado a todos os inimigos. Baixa chance (10%) de Congelamento.",
+                            "custo_en": "24 SP",
+                            "custo_pt": "24 PE",
+                            "elemento_en": "Ice",
+                            "elemento_pt": "Gelo",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 44",
+                        "como_obter_pt": "Aprendida no Nível 44",
+                        "skill": {
+                            "nome_en": "Neuro Slash",
+                            "nome_pt": "Corte Neural",
+                            "descricao_en": "Deals medium Slash damage to all foes. Low chance (50%) of Confuse.",
+                            "descricao_pt": "Causa dano Cortante médio a todos os inimigos. Baixa chance (50%) de Confusão.",
+                            "custo_en": "16% HP",
+                            "custo_pt": "16% PV",
+                            "elemento_en": "Slash",
+                            "elemento_pt": "Cortante",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 55",
+                        "como_obter_pt": "Aprendida no Nível 55",
+                        "skill": {
+                            "nome_en": "Concentrate",
+                            "nome_pt": "Concentração",
+                            "descricao_en": "Next magic attack will deal more than double the damage (+130%).",
+                            "descricao_pt": "Mais que dobra o dano do próximo ataque mágico (+130%).",
+                            "custo_en": "30 SP",
+                            "custo_pt": "30 PE",
+                            "elemento_en": "Support",
+                            "elemento_pt": "Suporte",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 59",
+                        "como_obter_pt": "Aprendida no Nível 59",
+                        "skill": {
+                            "nome_en": "Marakunda",
+                            "nome_pt": "Marakunda",
+                            "descricao_en": "Decreases all foes' Defense (-40%) for 3 turns.",
+                            "descricao_pt": "Diminui a Defesa (-40%) de todos os inimigos por 3 turnos.",
+                            "custo_en": "24 SP",
+                            "custo_pt": "24 PE",
+                            "elemento_en": "Support",
+                            "elemento_pt": "Suporte",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 33",
+                        "como_obter_pt": "Aprendida no Nível 33",
+                        "skill": {
+                            "nome_en": "Ice Break",
+                            "nome_pt": "Ruptura de Gelo",
+                            "descricao_en": "Negate Ice resistance of all foes for 3 turns.",
+                            "descricao_pt": "Nega a resistência a Gelo de todos os inimigos por 3 turnos.",
+                            "custo_en": "12 SP",
+                            "custo_pt": "12 PE",
+                            "elemento_en": "Support",
+                            "elemento_pt": "Suporte",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 41",
+                        "como_obter_pt": "Aprendida no Nível 41",
+                        "skill": {
+                            "nome_en": "Ice Boost",
+                            "nome_pt": "Reforçar Gelo",
+                            "descricao_en": "Automatically strengthen Ice skills by 25%.",
+                            "descricao_pt": "Fortalece habilidades de Gelo automaticamente em 25%.",
+                            "custo_en": None,
+                            "custo_pt": None,
+                            "elemento_en": "Passive",
+                            "elemento_pt": "Passiva",
+                        },
+                    },
+                    {
+                        "como_obter_en": "Learned at Level 63",
+                        "como_obter_pt": "Aprendida no Nível 63",
+                        "skill": {
+                            "nome_en": "Ailment Boost",
+                            "nome_pt": "Reforçar Aflição",
+                            "descricao_en": "Increase chances (+25%) of inflicting ailments.",
+                            "descricao_pt": "Aumenta a chance (+25%) de infligir aflições.",
+                            "custo_en": None,
+                            "custo_pt": None,
+                            "elemento_en": "Passive",
+                            "elemento_pt": "Passiva",
+                        },
+                    },
+                ],
             }
-        ]
+        ],
+        "equipamentos": [
+            {
+                "nota_en": "Better than Snow Queen's Whip due to stacking the Persona's Ice Boost and accessory's Ice Amp with Magic Ability. Use Snow Queen's Whip if you prefer Null Fire with Blazing Flame (Saturnus).",
+                "nota_pt": "Melhor que Chicote da Neve Real por acumular com o Reforçar Gelo do Persona e Ampliar Gelo do acessório com Habilidade Mágica. Use Chicote da Neve Real se você preferir Anular Fogo com Chama Abrasadora (Saturno).",
+                "item": {
+                    "categoria_en": "weapon",
+                    "categoria_pt": "arma",
+                    "nome_en": "Kokuseki Senjin",
+                    "nome_pt": "Kokuseki Senjin",
+                    "atributos_en": "ATK 425 / HIT 95 / +All stats+5/+Magic Ability",
+                    "atributos_pt": "ATK 425 / HIT 95 / +Todos os atributos+5/+Habilidade Mágica",
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Black Pillar Shard (Alilat) + 5 Gold Quartz & 5 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Lasca do Pilar Negro (Alilat) + 5 Quartzo Dourado & 5 Rubi.",
+                },
+            },
+            {
+                "nota_en": "Good against physical-oriented enemies.",
+                "nota_pt": "Boa contra inimigos orientados fisicamente.",
+                "item": {
+                    "categoria_en": "armor",
+                    "categoria_pt": "armadura",
+                    "nome_en": "Eternal Plate",
+                    "nome_pt": "Placa Eterna",
+                    "atributos_en": "DEF 375 / +Reduce phys dmg (high)",
+                    "atributos_pt": "DEF 375 / +Reduz dano físico (G)",
+                    "como_obter_en": "Mayoido Antiques: Nihil Black Model + Susano-o's Cloth (Susano-o) + 10 Garnet & 5 Opal.",
+                    "como_obter_pt": "Antiquário Mayoido: Modelo Preto Nihil + Tecido de Susano-o (Susano-o) + 10 Granada & 5 Opala.",
+                },
+            },
+            {
+                "nota_en": "Generally good, highest DEF available.",
+                "nota_pt": "Bom no geral, maior DEF disponível.",
+                "item": {
+                    "categoria_en": "armor",
+                    "categoria_pt": "armadura",
+                    "nome_en": "Armor of Light",
+                    "nome_pt": "Armadura da Luz",
+                    "atributos_en": "DEF 400 / +Reduce magic dmg (high)",
+                    "atributos_pt": "DEF 400 / +Reduz dano mágico (G)",
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Augita do Salvador (Messias) + 10 Diamante & 5 Rubi.",
+                },
+            },
+            {
+                "nota_en": None,
+                "nota_pt": None,
+                "item": {
+                    "categoria_en": "shoes",
+                    "categoria_pt": "sapatos",
+                    "nome_en": "Shoes of Light",
+                    "nome_pt": "Sapato da Luz",
+                    "atributos_en": "EV 135 / +Ali Dance",
+                    "atributos_pt": "EV 135 / +Dança de Ali",
+                    "como_obter_en": "Mayoido Antiques: Dead Moon's Husk + Savior's Augite (Messiah) + 10 Diamond & 5 Ruby.",
+                    "como_obter_pt": "Antiquário Mayoido: Carcaça de Lua Morta + Augita do Salvador (Messias) + 10 Diamante & 5 Rubi.",
+                },
+            },
+            {
+                "nota_en": "Overall best option for damage. Consider Blazing Flame (Saturnus) with Snow Queen's Whip for more defensive and consistent damage options rather than burst damage.",
+                "nota_pt": "Melhor opção no geral para dano. Considere Chama Abrasadora (Saturno) com Chicote da Neve Real para opções mais defensivas e de dano mais consistente ao invés de dano explosivo.",
+                "item": {
+                    "categoria_en": "accessory",
+                    "categoria_pt": "acessório",
+                    "nome_en": "Varna Bracers",
+                    "nome_pt": "Braçais de Varna",
+                    "atributos_en": "+Ice Amp",
+                    "atributos_pt": "+Ampliar Gelo",
+                    "como_obter_en": "Mayoido Antiques: Quality Nihil Ore + 2 Garnet & 5 Silver Quartz.",
+                    "como_obter_pt": "Antiquário Mayoido: Minério Nihil Bom + 2 Granada & 5 Quartzo Prateado.",
+                },
+            },
+        ],
     },
 ]
 
