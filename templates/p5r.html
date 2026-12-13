@@ -53,6 +53,25 @@
                     </span>
                 </div>
                 {% endif %}
+
+                {# Trait da Persona (para o P5R) #}
+                {% for persona in build.personas %}
+                {% if persona.dados.trait_id %}
+                <div class="trait-card">
+                    <div class="trait-title">
+                        <span class="trait-tag" data-chave="trait_label">Trait</span>
+                        <strong class="traduzir-db" data-en="{{ persona.dados.trait_nome_en }}"
+                            data-pt="{{ persona.dados.trait_nome_pt or persona.dados.trait_nome_en }}">
+                            {{ persona.dados.trait_nome_en }}
+                        </strong>
+                    </div>
+                    <p class="traduzir-db" data-en="{{ persona.dados.trait_desc_en }}"
+                        data-pt="{{ persona.dados.trait_desc_pt or persona.dados.trait_desc_en }}">
+                        {{ persona.dados.trait_desc_en }}
+                    </p>
+                </div>
+                {% endif %}
+                {% endfor %}
             </div>
 
             {# Coluna Direita: Sprite do Personagem #}
@@ -85,23 +104,6 @@
                     </span>
                     {% endif %}
                 </div>
-
-                {# Trait da Persona (para o P5R) #}
-                {% if persona.dados.trait_id %}
-                <div class="trait-card persona-trait">
-                    <div class="trait-title">
-                        <span class="trait-tag" data-chave="trait_label">Trait</span>
-                        <strong class="traduzir-db" data-en="{{ persona.dados.trait_nome_en }}"
-                            data-pt="{{ persona.dados.trait_nome_pt or persona.dados.trait_nome_en }}">
-                            {{ persona.dados.trait_nome_en }}
-                        </strong>
-                    </div>
-                    <p class="traduzir-db" data-en="{{ persona.dados.trait_desc_en }}"
-                        data-pt="{{ persona.dados.trait_desc_pt or persona.dados.trait_desc_en }}">
-                        {{ persona.dados.trait_desc_en }}
-                    </p>
-                </div>
-                {% endif %}
 
                 <div class="skills-list">
                     {% for skill in persona.skills %}
