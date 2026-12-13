@@ -59,7 +59,10 @@
                 {% if persona.dados.trait_id %}
                 <div class="trait-card">
                     <div class="trait-title">
-                        <span class="trait-tag" data-chave="trait_label">Trait</span>
+                        <span class="trait-tag">
+                            <span data-chave="trait_label">Trait</span>{% if build.personas | length > 1 %} ({{
+                            persona.dados.nome_en }}){% endif %}
+                        </span>
                         <strong class="traduzir-db" data-en="{{ persona.dados.trait_nome_en }}"
                             data-pt="{{ persona.dados.trait_nome_pt or persona.dados.trait_nome_en }}">
                             {{ persona.dados.trait_nome_en }}
@@ -95,7 +98,7 @@
                 <h4 class="panel-title" data-chave="rec_skills">Recommended Skills</h4>
                 {% for persona in build.personas %}
                 <div class="persona-header">
-                    <strong>{{ persona.dados.nome }}</strong>
+                    <strong>{{ persona.dados.nome_en }}</strong>
                     {% if persona.dados.arcana_en %}
                     <span class="arcana-pill">
                         (<span class="traduzir-db" data-en="{{ persona.dados.arcana_en }}"
