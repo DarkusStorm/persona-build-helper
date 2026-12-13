@@ -63,6 +63,7 @@ def init_db(db_name: str = DB_PATH) -> None:
 
         CREATE TABLE IF NOT EXISTS skill (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            game_id TEXT, -- 'p3r', 'p4g', 'p5r'
             nome_en TEXT NOT NULL,
             nome_pt TEXT NOT NULL,
             descricao_en TEXT,
@@ -70,7 +71,8 @@ def init_db(db_name: str = DB_PATH) -> None:
             custo_en TEXT,
             custo_pt TEXT,
             elemento_en TEXT,
-            elemento_pt TEXT
+            elemento_pt TEXT,
+            FOREIGN KEY (game_id) REFERENCES game(id)
         );
 
         CREATE TABLE IF NOT EXISTS persona_skill (
