@@ -540,7 +540,7 @@ a:focus-visible, select:focus-visible {
     letter-spacing: 0.4px;
 }
 
-.elem-slash, .elem-strike, .elem-pierce, .elem-physical { color: #fb923c; }
+.elem-slash, .elem-strike, .elem-pierce, .elem-phys { color: #fb923c; }
 .elem-gun      { color: #facc15; }
 .elem-fire     { color: #f87171; }
 .elem-ice      { color: #38bdf8; }
