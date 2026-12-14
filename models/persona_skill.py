@@ -34,7 +34,8 @@ class PersonaSkill:
                 s.descricao_pt,
                 s.custo_en,
                 s.custo_pt,
-                s.elemento,
+                s.elemento_en,
+                s.elemento_pt,
                 ps.como_obter_en,
                 ps.como_obter_pt
             FROM skill s

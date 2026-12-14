@@ -63,7 +63,7 @@ def init_db(db_name: str = DB_PATH) -> None:
 
         CREATE TABLE IF NOT EXISTS skill (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            game_id TEXT, -- 'p3r', 'p4g', 'p5r'
+            game_id TEXT NOT NULL, -- 'p3r', 'p4g', 'p5r'
             nome_en TEXT NOT NULL,
             nome_pt TEXT NOT NULL,
             descricao_en TEXT,
